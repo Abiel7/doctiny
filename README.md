@@ -26,6 +26,12 @@ Open the local address printed by Vite. Press the orange scanner button to read 
 
 The React frontend uses TanStack Router and Query. PDF.js reads selectable text, and ONNX Runtime Web runs recognition and layout in a worker. Six bundled model files total **975,039 bytes**. The runtime, fonts and PDF reader are separate assets. All are served from the same origin.
 
+## Try a harder document
+
+Select **Oslo & Bærum** in the workspace to open a [six-page municipal packet](web/public/samples/oslo-baerum.pdf). The first four pages retain their original PDF text. The last two are image-only scans. Look for parking zones, decimal commas, changes in kindergarten fees, and the difference between `ø` and `o`.
+
+The [research papers](web/public/samples/research-papers.pdf) add two-column reading order, equations and small type. The [financial schedules and field report](web/public/samples/expense-and-water.pdf) test spanning cells, a tilted scan and footnotes. See the [page-by-page sources](docs/sources.md).
+
 ## Python and CLI
 
 The Python reader uses the same weights, bundled in the package. From the repository root, with [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer, run

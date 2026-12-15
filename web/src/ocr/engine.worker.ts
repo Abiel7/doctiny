@@ -53,7 +53,7 @@ async function parse({
         ...blocks[i],
         kind: "table",
         table,
-        text: table.cells.map((cell) => cell.text).join(" "),
+        text: [table.preface, ...table.cells.map((cell) => cell.text)].filter(Boolean).join(" "),
       }
   }
   if (!rotation) {

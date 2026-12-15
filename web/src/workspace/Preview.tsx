@@ -8,6 +8,7 @@ function TableView({ table }: { table: Table }) {
   for (const cell of table.cells) rows[cell.row].cells.push(cell)
   return (
     <div className="table-wrap">
+      {table.preface && <p>{table.preface}</p>}
       <table>
         <tbody>
           {rows.map(({ number, cells }) => {

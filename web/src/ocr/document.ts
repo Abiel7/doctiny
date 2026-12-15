@@ -31,6 +31,7 @@ export interface Cell {
   text: string
 }
 export interface Table {
+  preface?: string
   rows: number
   columns: number
   headerRows: number

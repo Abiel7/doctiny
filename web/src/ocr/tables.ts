@@ -1,4 +1,4 @@
-import type { Line, Table, Word } from "./document"
+import type { Cell, Line, Table, Word } from "./document"
 import { centerX, centerY, groupRows, mean, median, union } from "./geometry"
 import type { Surface } from "./raster"
 import { betweenGroups, clusters } from "./relations"
@@ -23,7 +23,20 @@ function spans(matrix: Float32Array, n: number, centers: number[]) {
 
 export function decodeTable(words: Word[], pair: Float32Array, tags: Float32Array): Table | null {
   const n = words.length
-  const groups = clusters(pair.subarray(0, n * n), n)
+  // The relation model can mark captions or notes outside the table.
+  // Keep that text separately so it doesn't become a spurious row.
+  const kept: number[] = []
+  const outside: Word[] = []
+  for (let i = 0; i < n; i++) {
+    if (tags[2 * i + 1] > 0) outside.push(words[i])
+    else kept.push(i)
+  }
+  if (kept.length < 2) return null
+  const same = new Float32Array(kept.length ** 2)
+  for (const [i, a] of kept.entries()) {
+    for (const [j, b] of kept.entries()) same[i * kept.length + j] = pair[a * n + b]
+  }
+  const groups = clusters(same, kept.length).map((ids) => ids.map((id) => kept[id]))
   if (groups.length < 2) return null
   const boxes = groups.map((group) => union(group.map((i) => words[i].box)))
   const relations = (index: number) =>
@@ -32,7 +45,7 @@ export function decodeTable(words: Word[], pair: Float32Array, tags: Float32Arra
   const columns = spans(relations(2), groups.length, boxes.map(centerX))
   if (rows.total < 2 || columns.total < 2 || rows.total * columns.total > 4096) return null
   const heads = new Set<number>()
-  const cells = groups
+  const proposals = groups
     .map((group, i) => {
       const { start: row, span: rowSpan } = rows.ranges[i]
       const { start: column, span: columnSpan } = columns.ranges[i]
@@ -44,19 +57,68 @@ export function decodeTable(words: Word[], pair: Float32Array, tags: Float32Arra
       return { row, column, rowSpan, columnSpan, text }
     })
     .sort((a, b) => a.row - b.row || a.column - b.column)
-  const occupied = new Set<number>()
-  for (const cell of cells) {
-    for (let i = 0; i < cell.rowSpan; i++) {
-      for (let j = 0; j < cell.columnSpan; j++) {
-        const position = (cell.row + i) * columns.total + cell.column + j
-        if (occupied.has(position)) return null
-        occupied.add(position)
-      }
-    }
-  }
   let headerRows = 0
   while (headerRows < rows.total - 1 && heads.has(headerRows)) headerRows++
-  return { rows: rows.total, columns: columns.total, headerRows, cells }
+  const cells = resolveGrid(proposals, rows.total, columns.total, headerRows)
+  const preface = groupRows(outside)
+    .map((row) => row.map((word) => word.text).join(" "))
+    .join("\n")
+  return {
+    rows: rows.total,
+    columns: columns.total,
+    headerRows,
+    cells,
+    ...(preface ? { preface } : {}),
+  }
+}
+
+// Preserve every word when two predicted spans intersect. Keep a free
+// anchor as one cell, or join the text at the anchor already occupying it.
+// Fill genuine holes to stop HTML renderers shifting later values left.
+export function resolveGrid(proposals: Cell[], rows: number, columns: number, headerRows: number) {
+  const occupied = new Map<number, Cell>()
+  const cells: Cell[] = []
+  const counts = new Uint16Array(rows)
+  for (const cell of proposals) for (let r = cell.row; r < cell.row + cell.rowSpan; r++) counts[r]++
+  for (const proposal of proposals) {
+    const cell = { ...proposal }
+    const { row, column } = cell
+    if (
+      columns >= 3 &&
+      row >= headerRows &&
+      counts[row] === 1 &&
+      cell.rowSpan === 1 &&
+      column > 0 &&
+      /\p{L}/u.test(cell.text)
+    ) {
+      cell.column = 0
+      cell.columnSpan = columns
+    }
+    const anchor = row * columns + cell.column
+    const previous = occupied.get(anchor)
+    if (previous) {
+      previous.text += ` ${cell.text}`
+      continue
+    }
+    let overlap = false
+    for (let y = 0; y < cell.rowSpan; y++)
+      for (let x = 0; x < cell.columnSpan; x++)
+        if (occupied.has(anchor + y * columns + x)) overlap = true
+    if (overlap) {
+      cell.columnSpan = 1
+      cell.rowSpan = 1
+    }
+    for (let y = 0; y < cell.rowSpan; y++)
+      for (let x = 0; x < cell.columnSpan; x++) occupied.set(anchor + y * columns + x, cell)
+    cells.push(cell)
+  }
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      if (!occupied.has(row * columns + column))
+        cells.push({ row, column, rowSpan: 1, columnSpan: 1, text: "" })
+    }
+  }
+  return cells.sort((a, b) => a.row - b.row || a.column - b.column)
 }
 
 // Dense, regular grids also have a reliable geometry-only representation. Use it
@@ -85,7 +147,9 @@ export async function reconstruct(page: Surface, gray: Uint8Array, lines: Line[]
   if (
     fallback &&
     prediction &&
-    prediction.cells.length !== lines.length &&
+    (prediction.preface ||
+      prediction.cells.some((cell) => !cell.text) ||
+      prediction.cells.length !== lines.length) &&
     prediction.rows === fallback.rows &&
     prediction.columns === fallback.columns
   )

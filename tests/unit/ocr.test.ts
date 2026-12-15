@@ -8,7 +8,7 @@ import { fileKind, limits } from "../../web/src/ocr/read"
 import { decodeText } from "../../web/src/ocr/recognize"
 import { betweenGroups, clusters, readingOrder } from "../../web/src/ocr/relations"
 import { wordId } from "../../web/src/ocr/table-features"
-import { decodeTable, regularGrid } from "../../web/src/ocr/tables"
+import { decodeTable, regularGrid, resolveGrid } from "../../web/src/ocr/tables"
 
 function makeLine(text: string, x: number, y: number): Line {
   return { text, box: [x, y, x + 40, y + 10], words: [], confidence: null }
@@ -96,6 +96,22 @@ describe("Indra Tiny postprocessing", () => {
     const order = betweenGroups(new Float32Array([0, 0, -1, 0, 0, -1, 1, 1, 0]), 3, groups)
     expect(readingOrder(order, 2)).toEqual([1, 0])
     expect(joinLines(["inter-", "national", "waters"])).toBe("international waters")
+  })
+  it("preserves overlapping spans and fills only genuinely missing cells", () => {
+    const cells = resolveGrid(
+      [
+        { row: 0, column: 0, rowSpan: 2, columnSpan: 1, text: "Site" },
+        { row: 0, column: 1, rowSpan: 1, columnSpan: 2, text: "Price" },
+        { row: 0, column: 2, rowSpan: 1, columnSpan: 1, text: "(kr)" },
+        { row: 1, column: 2, rowSpan: 1, columnSpan: 1, text: "2026" },
+      ],
+      2,
+      3,
+      1,
+    )
+    expect(cells.map((c) => c.text)).toEqual(["Site", "Price (kr)", "", "2026"])
+    expect(cells[2]).toMatchObject({ row: 1, column: 1 })
+    expect(cells[1].columnSpan).toBe(2)
   })
   it("reconstructs a table from row, column and header predictions", () => {
     const cells: Word[] = [

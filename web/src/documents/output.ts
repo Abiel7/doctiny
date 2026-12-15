@@ -65,7 +65,12 @@ export function markdown(block: Block): string {
     case "heading":
       return `${"#".repeat(block.level)} ${text}`
     case "table":
-      return markdownTable(block.table)
+      return [
+        block.table.preface && escapeMarkdown(block.table.preface),
+        markdownTable(block.table),
+      ]
+        .filter(Boolean)
+        .join("\n\n")
     case "caption":
       return `*${text}*`
     case "list":
@@ -87,8 +92,8 @@ export function markdown(block: Block): string {
 
 function plain(block: Block) {
   if (block.kind === "table")
-    return tableRows(block.table)
-      .map((row) => row.join("\t"))
+    return [block.table.preface, ...tableRows(block.table).map((row) => row.join("\t"))]
+      .filter(Boolean)
       .join("\n")
   if (block.kind === "figure") return `[${block.text}]`
   return block.text

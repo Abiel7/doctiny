@@ -31,13 +31,20 @@ export function intersection(a: Box, b: Box) {
 }
 
 export function groupRows<T extends Word>(items: T[]): T[][] {
+  if (!items.length) return []
+  let rowCenter = 0
   const tolerance = median(items.map(({ box }) => height(box))) * 0.52
   const rows: T[][] = []
   for (const item of items.toSorted((a, b) => centerY(a.box) - centerY(b.box))) {
     const row = rows.at(-1)
-    if (row && Math.abs(centerY(item.box) - mean(row.map((v) => centerY(v.box)))) < tolerance) {
+    const y = centerY(item.box)
+    if (row && Math.abs(y - rowCenter) < tolerance) {
       row.push(item)
-    } else rows.push([item])
+      rowCenter += (y - rowCenter) / row.length
+    } else {
+      rows.push([item])
+      rowCenter = y
+    }
   }
   return rows.map((row) => row.sort((a, b) => a.box[0] - b.box[0]))
 }

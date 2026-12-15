@@ -9,5 +9,25 @@ and the worker and export interfaces. See src/doctiny/weights/LICENSE,
 src/doctiny/weights/SHA256SUMS and THIRD_PARTY.
 
 The three-page sample contains Moraine Lake 17092005 by Gorgo, released
-into the public domain. Its data and the other sample documents are fictional.
+into the public domain. Its data, the invoice, letter, expense and water examples are fictional.
 https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg
+
+
+The Norwegian evaluation PDF contains selected municipal documents from
+Oslo kommune and Bærum kommune. See docs/sources.md for original records,
+page numbers, modifications, and dates.
+
+The research evaluation PDF includes excerpts from the following papers
+under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+Logan Markewich and Simon Suo, OCRia-nano-1: Fast, Accurate CPU Parsing
+with 8.1M Parameters. https://arxiv.org/abs/2611.38018v1
+Page 5 was extracted and combined with a second paper.
+
+Boyang Zhang, Sebastián G. Acosta, Preston Carlson, Sacha Bron, Pierre-Loïc
+Doulcet, Daniel B. Ospina and Simon Suo, ParseBench: A Document Parsing
+Benchmark for AI Agents. https://arxiv.org/abs/2604.08538v3
+Page 6 was rendered as a JPEG and embedded in the combined PDF.
+
+Attribution applies to the excerpts, their thumbnails, and the corresponding
+test outputs. No endorsement is implied.

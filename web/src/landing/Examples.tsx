@@ -3,12 +3,23 @@ import { ArrowUpRight, Download } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 import type { Format } from "../documents/output"
-import { type Sample, samples } from "../documents/samples"
+import { type Sample, sampleById } from "../documents/samples"
 import { useDocument } from "../documents/use-document"
 import { defaults } from "../ocr/document"
 import { animated, PageStatus } from "../ui/common"
 import { Output } from "../ui/output"
 
+const examples: Partial<Record<Sample["id"], string>> = {
+  report: "Report",
+  norway: "Norway",
+  papers: "Papers",
+}
+const samples: Sample[] = [
+  sampleById("report"),
+  sampleById("norway"),
+  sampleById("papers"),
+  sampleById("invoice"),
+]
 function Stack({ current, pick }: { current: Sample; pick: (sample: Sample) => void }) {
   const reduced = useReducedMotion()
   const index = samples.indexOf(current)
@@ -18,6 +29,7 @@ function Stack({ current, pick }: { current: Sample; pick: (sample: Sample) => v
     <div className="stack" aria-hidden="true">
       {samples.map((sample, i) => {
         const depth = (i - index + samples.length) % samples.length
+        if (depth > 2) return null
         const front = depth === 0
         return (
           <div className="sheet-position" key={sample.id} data-depth={depth}>
@@ -130,7 +142,7 @@ export function Examples({
                 aria-pressed={current.id === sample.id}
                 onClick={() => pick(sample)}
               >
-                {sample.label}
+                {examples[sample.id] ?? sample.label}
               </button>
             ))}
           </fieldset>

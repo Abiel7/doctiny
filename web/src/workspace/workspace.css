@@ -85,7 +85,7 @@
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: clamp(20px, 3.4vh, 48px);
+  gap: clamp(16px, 2.3vh, 32px);
   min-height: 100%;
   padding: 3px 18px 4px;
   user-select: none;
@@ -135,7 +135,7 @@
   width: 100%;
   display: flex;
   gap: 12px;
-  padding: 9px 12px 9px 9px;
+  padding: 6px 12px 6px 9px;
   align-items: center;
   border-radius: 10px;
   transition:
