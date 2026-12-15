@@ -37,6 +37,9 @@ function Navigation({ close }: { close?: () => void }) {
           {label}
         </a>
       ))}
+      <Link to="/compare" search={{}} onClick={close}>
+        Compare
+      </Link>
     </nav>
   )
 }

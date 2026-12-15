@@ -2,7 +2,7 @@
 
 Turn a PDF, scan, or photo into Markdown, JSON, or plain text. DocTiny runs [Datalab Indra Tiny](https://www.datalab.to/indra-tiny) on your device, in a browser worker or a Python process. No API key or upload service required.
 
-**[Use this template](https://github.com/Abiel7/doctiny/generate)** · [Browser setup](#run-the-web-app) · [Python and CLI](#python-and-cli) · [License](LICENSE)
+**[Use this template](https://github.com/Abiel7/doctiny/generate)** · [Browser setup](#run-the-web-app) · [Compare readers](#compare-readers) · [Python and CLI](#python-and-cli) · [License](LICENSE)
 
 ![DocTiny with the Alpine Lake Survey entering a desktop scanner and Markdown coming out](assets/landing.png)
 
@@ -19,18 +19,28 @@ pnpm dev
 
 Open the local address printed by Vite. Press the orange scanner button to read the three-page **Alpine Lake Survey**. Switch to the scanned invoice to try table recognition or the sideways letter to try auto-rotation. Each example runs through the same reader as your own files.
 
-- Drop a PDF, PNG, JPEG, or WebP onto either screen, or press `Ctrl/⌘ + O`.
+- Drop a PDF, PNG, JPEG, or WebP onto the page, or press `Ctrl/⌘ + O`.
 - Select a region on the page to find its extracted text. Select the output to locate it on the original.
 - Copy one page or export the entire document. Markdown with figures comes in a ZIP alongside its image files.
 - Open `/#/app` for the workspace. Run `pnpm build` and `pnpm preview` to check the production build.
 
-The React frontend uses TanStack Router and Query. PDF.js reads selectable text, and ONNX Runtime Web runs recognition and layout in a worker. Six bundled model files total **975,039 bytes**. The runtime, fonts and PDF reader are separate assets. All are served from the same origin.
+The React frontend uses TanStack Router and Query. PDF.js reads selectable text, and ONNX Runtime Web runs recognition and layout in a worker. The six Indra Tiny models total **975,039 bytes**. The runtime, fonts and PDF reader are separate assets. The app serves everything the reader needs locally.
 
 ## Try a harder document
 
 Select **Oslo & Bærum** in the workspace to open a [six-page municipal packet](web/public/samples/oslo-baerum.pdf). The first four pages retain their original PDF text. The last two are image-only scans. Look for parking zones, decimal commas, changes in kindergarten fees, and the difference between `ø` and `o`.
 
 The [research papers](web/public/samples/research-papers.pdf) add two-column reading order, equations and small type. The [financial schedules and field report](web/public/samples/expense-and-water.pdf) test spanning cells, a tilted scan and footnotes. See the [page-by-page sources](docs/sources.md).
+
+## Compare readers
+
+Open **Compare** or go to `/#/compare`. Choose **All pages** to see where Datalab Indra Tiny and LlamaIndex OCRia-nano-1.5 disagree. Select a page to inspect each check or read the two Markdown outputs alongside the original.
+
+![DocTiny showing results for six pages from Oslo and Bærum](assets/comparison.png)
+
+The saved browser run is included. The two readers passed **47 and 48 of 48 checks** on the municipal packet. Indra Tiny missed a separate table at the top of Oslo’s welfare page. These are selected checks on specific documents. [See all 80 checks, results and reproduction steps](docs/evaluation.md).
+
+**Run both** starts a new comparison on your device. The first run downloads about 55 MB of optional weights from Hugging Face under the [OCRia-nano model license](web/public/notices/OCRia-nano.txt). **Test a file** compares your own PDF of up to six pages or a single image. Your file stays in the browser.
 
 ## Python and CLI
 

@@ -1,3 +1,4 @@
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { Eye, SquareCode } from "lucide-react"
 import { useRef, useState } from "react"
 import type { Format } from "../documents/output"
@@ -21,7 +22,8 @@ export function Inspector({
   setFormat: (format: Format) => void
 }) {
   const frame = useRef<HTMLDivElement>(null)
-  const [number, setNumber] = useState(1)
+  const { page: number = 1 } = useSearch({ from: "/app" })
+  const navigate = useNavigate({ from: "/app" })
   const [side, setSide] = useState<Side>("output")
   const [hover, setHover] = useState<number | null>(null)
   const [selected, select] = useState<number | null>(null)
@@ -53,7 +55,11 @@ export function Inspector({
     goto: (page) => {
       select(null)
       setHover(null)
-      setNumber(page)
+      void navigate({
+        search: (prev) => ({ ...prev, page }),
+        replace: true,
+        resetScroll: false,
+      })
     },
   }
   const wordCount = page.blocks.reduce(

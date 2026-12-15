@@ -44,9 +44,9 @@ const questions = [
     question: "Where do my files go?",
     answer: (
       <>
-        They stay in this tab’s memory. Your browser downloads the app and its models, then reads
-        your document locally. DocTiny has no upload endpoint, accounts, or analytics. Close the tab
-        to clear your document.
+        They stay in this tab. DocTiny has no upload endpoint, accounts, or analytics. If you choose
+        to run both readers, the browser downloads OCRia-nano from Hugging Face before giving its
+        worker your file. Close the tab to clear the document.
       </>
     ),
   },
@@ -54,8 +54,9 @@ const questions = [
     question: "Which files can I open?",
     answer: (
       <>
-        Open one PDF, PNG, JPEG, or WebP file at a time. The web app accepts up to 50 MB, 40 PDF
-        pages, and 48 megapixels per image. For longer PDFs, use the Python command line.
+        Open one PDF, PNG, JPEG, or WebP file at a time. The reader accepts up to 50 MiB, 40 PDF
+        pages, and 48 megapixels per image. Comparisons accept up to six pages. For longer PDFs, use
+        the Python command line.
       </>
     ),
   },
@@ -96,7 +97,11 @@ const questions = [
       <>
         Yes. The template includes the React and TanStack frontend, the document worker, the Python
         package, and sample files. DocTiny and the Indra Tiny weights use the Apache 2.0 license.
-        You can host the built site on a static web server.
+        The optional OCRia-nano comparison uses a{" "}
+        <a href="./notices/OCRia-nano.txt" target="_blank" rel="noreferrer">
+          separate model license
+        </a>
+        .
       </>
     ),
   },

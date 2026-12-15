@@ -29,6 +29,18 @@ The static build includes DEPENDENCIES.md with additional licenses and
 copyright notices for bundled JavaScript dependencies. PDF.js ships its
 font, character map, color profile and codec notices under pdfjs/.
 
+LiteParse and the optional OCRia-nano evaluation
+https://github.com/run-llama/liteparse
+https://www.npmjs.com/package/@llamaindex/liteparse-wasm/v/2.24.0
+https://huggingface.co/llamaindex/OCRia-nano/tree/v1.5.1
+
+The comparison worker uses @llamaindex/liteparse-wasm 2.24.0 under the
+Apache License 2.0 (see LICENSE). The OCRia-nano-1.5 weights are not
+included. The browser can load the unmodified weights by LlamaIndex, Inc.
+for evaluation under the separate OCRia-nano Model License. See NOTICE
+and web/public/notices/OCRia-nano.txt, also distributed at
+notices/OCRia-nano.txt in the static build.
+
 ONNX Runtime Web
 https://github.com/microsoft/onnxruntime
 

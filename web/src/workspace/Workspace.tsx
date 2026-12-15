@@ -3,6 +3,7 @@ import { Tooltip } from "@base-ui/react/tooltip"
 import { Link, useNavigate, useSearch } from "@tanstack/react-router"
 import { ArrowUpRight, FileUp, PanelLeft, Plus, X } from "lucide-react"
 import { useState } from "react"
+import { suiteIds } from "../compare/suites"
 import type { Format } from "../documents/output"
 import { type Sample, type Source, sampleById, samples, sourceName } from "../documents/samples"
 import { sourceKey, useDocument } from "../documents/use-document"
@@ -74,7 +75,7 @@ function Empty({ example }: { example: () => void }) {
 
 export function Workspace() {
   const { choose, clear, current } = useFiles()
-  const { sample, format: searchFormat } = useSearch({ from: "/app" })
+  const { sample, format: searchFormat, page } = useSearch({ from: "/app" })
   const navigate = useNavigate({ from: "/app" })
   const [drawer, setDrawer] = useState(false)
   const [empty, setEmpty] = useState(false)
@@ -83,6 +84,8 @@ export function Workspace() {
   const source: Source | null = sample
     ? { kind: "sample", sample: sampleById(sample) }
     : (current ?? (empty ? null : { kind: "sample", sample: samples[0] }))
+  const suite =
+    source?.kind === "sample" ? suiteIds.find((id) => id === source.sample.id) : undefined
 
   function pick(item: Sample) {
     setDrawer(false)
@@ -103,7 +106,7 @@ export function Workspace() {
   function setFormat(value: Format) {
     void navigate({
       to: "/app",
-      search: { sample, format: value },
+      search: { sample, format: value, page },
       replace: true,
       resetScroll: false,
     })
@@ -140,6 +143,16 @@ export function Workspace() {
           <Brand />
           <div className="work-links">
             <span className="on-device">On device</span>
+            <Link
+              to="/compare"
+              search={
+                source?.kind === "file"
+                  ? { local: true, page }
+                  : { sample: suite, page: suite ? page : undefined }
+              }
+            >
+              Compare
+            </Link>
             <Link to="/" hash="process">
               How it works
             </Link>

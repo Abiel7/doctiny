@@ -49,5 +49,5 @@ export default defineConfig({
       },
     },
   },
-  optimizeDeps: { exclude: ["onnxruntime-web", "pdfjs-dist"] },
+  optimizeDeps: { exclude: ["onnxruntime-web", "pdfjs-dist", "@llamaindex/liteparse-wasm"] },
 })

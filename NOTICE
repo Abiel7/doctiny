@@ -9,9 +9,9 @@ and the worker and export interfaces. See src/doctiny/weights/LICENSE,
 src/doctiny/weights/SHA256SUMS and THIRD_PARTY.
 
 The three-page sample contains Moraine Lake 17092005 by Gorgo, released
-into the public domain. Its data, the invoice, letter, expense and water examples are fictional.
+into the public domain. Its data, the invoice, letter, expense and water
+examples are fictional.
 https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg
-
 
 The Norwegian evaluation PDF contains selected municipal documents from
 Oslo kommune and Bærum kommune. See docs/sources.md for original records,
@@ -31,3 +31,9 @@ Page 6 was rendered as a JPEG and embedded in the combined PDF.
 
 Attribution applies to the excerpts, their thumbnails, and the corresponding
 test outputs. No endorsement is implied.
+
+The comparison uses unmodified OCRia-nano-1.5 by LlamaIndex, Inc.
+https://huggingface.co/llamaindex/OCRia-nano/tree/v1.5.1
+Its weights are downloaded separately for evaluation. The model license
+is at web/public/notices/OCRia-nano.txt (notices/OCRia-nano.txt in the
+web build). LlamaIndex does not sponsor or endorse these results.

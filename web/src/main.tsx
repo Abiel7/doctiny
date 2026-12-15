@@ -12,6 +12,7 @@ import { StrictMode, useEffect } from "react"
 import { createRoot } from "react-dom/client"
 import { Toaster } from "sonner"
 import { z } from "zod"
+import { suiteIds } from "./compare/suites"
 import { formats } from "./documents/output"
 import { samples } from "./documents/samples"
 import { Landing } from "./landing/Landing"
@@ -48,7 +49,9 @@ const root = createRootRoute({
   ),
 })
 const home = createRoute({ getParentRoute: () => root, path: "/", component: Landing })
+const page = z.number().int().min(1).max(40).optional().catch(undefined)
 const options = z.object({
+  page,
   sample: z
     .enum(samples.map((s) => s.id))
     .optional()
@@ -62,8 +65,19 @@ export const appRoute = createRoute({
   component: lazyRouteComponent(() => import("./workspace/Workspace"), "Workspace"),
 })
 
+const evaluation = z.object({
+  page,
+  sample: z.enum(suiteIds).optional().catch(undefined),
+  local: z.boolean().optional().catch(undefined),
+})
+const compareRoute = createRoute({
+  getParentRoute: () => root,
+  path: "/compare",
+  validateSearch: (search: Record<string, unknown>) => evaluation.parse(search),
+  component: lazyRouteComponent(() => import("./compare/Compare"), "Compare"),
+})
 const router = createRouter({
-  routeTree: root.addChildren([home, appRoute]),
+  routeTree: root.addChildren([home, appRoute, compareRoute]),
   history: createHashHistory(),
   defaultPreload: "intent",
   scrollRestoration: true,
@@ -85,7 +99,11 @@ function App() {
     () =>
       router.subscribe("onResolved", ({ toLocation }) => {
         document.title =
-          toLocation.pathname === "/app" ? "Workspace · DocTiny" : "DocTiny · Local document parser"
+          toLocation.pathname === "/app"
+            ? "Workspace · DocTiny"
+            : toLocation.pathname === "/compare"
+              ? "Compare readers · DocTiny"
+              : "DocTiny · Local document parser"
       }),
     [],
   )

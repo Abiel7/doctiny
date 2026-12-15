@@ -9,6 +9,7 @@ export interface Progress {
 }
 export interface ReadOptions {
   file: File
+  pageLimit?: number
   settings: Settings
   signal: AbortSignal
   onProgress: (progress: Progress) => void
@@ -87,7 +88,14 @@ function parsePage(
   })
 }
 
-export async function readDocument({ file, settings, signal, onProgress, onPage }: ReadOptions) {
+export async function readDocument({
+  file,
+  settings,
+  signal,
+  onProgress,
+  onPage,
+  pageLimit = limits.pages,
+}: ReadOptions) {
   const kind = await fileKind(file)
   signal.throwIfAborted()
   if (
@@ -105,9 +113,9 @@ export async function readDocument({ file, settings, signal, onProgress, onPage 
       : await openImage(file, settings)
   let worker: Worker | undefined
   try {
-    if (source.count > limits.pages)
+    if (source.count > pageLimit)
       throw new Error(
-        `This PDF has ${source.count} pages. Split it into files of up to ${limits.pages} pages, or use the CLI.`,
+        `This PDF has ${source.count} pages. Split it into files of up to ${pageLimit} pages, or use the CLI.`,
       )
     worker = new Worker(new URL("./engine.worker.ts", import.meta.url), { type: "module" })
     for (let current = 1; current <= source.count; current++) {

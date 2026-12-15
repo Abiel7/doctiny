@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router"
+import { useNavigate, useRouter } from "@tanstack/react-router"
 import { FileUp } from "lucide-react"
 import {
   createContext,
@@ -31,6 +31,7 @@ export function useFiles() {
 
 export function FileProvider({ children }: PropsWithChildren) {
   const navigate = useNavigate()
+  const router = useRouter()
   const input = useRef<HTMLInputElement>(null)
   const sequence = useRef(0)
   const [current, setCurrent] = useState<LocalFile | null>(null)
@@ -46,9 +47,16 @@ export function FileProvider({ children }: PropsWithChildren) {
         return
       }
       setCurrent({ kind: "file", file: files[0], id: ++sequence.current })
-      void navigate({ to: "/app", search: {} })
+      if (router.state.location.pathname === "/compare")
+        void navigate({
+          to: "/compare",
+          search: { local: true },
+          replace: true,
+          resetScroll: false,
+        })
+      else void navigate({ to: "/app", search: {} })
     },
-    [navigate],
+    [navigate, router],
   )
 
   useEffect(() => {

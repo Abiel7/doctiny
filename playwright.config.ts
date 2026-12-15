@@ -11,8 +11,8 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: false,
   workers: 1,
-  timeout: 45000,
-  expect: { timeout: 15000 },
+  timeout: 120000,
+  expect: { timeout: 45000 },
   reporter: "list",
   use: {
     baseURL,
