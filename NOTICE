@@ -1,0 +1,16 @@
+DocTiny
+Copyright 2026 DocTiny contributors
+
+This distribution includes Datalab Indra Tiny v1 weights and adapts the
+Apache-2.0-licensed indra_ocr algorithms by Datalab for on-device TypeScript
+and WebAssembly inference. Changes include the implementation of image
+processing, layout and table features in TypeScript, the PDF.js integration
+and the worker and export interfaces. See src/doctiny/weights/LICENSE,
+src/doctiny/weights/SHA256SUMS and THIRD_PARTY.
+
+The three-page sample contains Moraine Lake 17092005 by Gorgo, released
+into the public domain. Its data and the other sample documents are fictional.
+https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg
+
+This independent project is inspired by afizs/docnano.
+https://github.com/afizs/docnano

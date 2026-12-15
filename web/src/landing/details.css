@@ -1,0 +1,309 @@
+.process,
+.faq-layout {
+  padding-block: clamp(84px, 9vw, 170px);
+  display: grid;
+  grid-template-columns: 44% 48%;
+  gap: 8%;
+  align-items: center;
+}
+.process-copy h2 {
+  margin-bottom: clamp(28px, 3.7vw, 68px);
+  font-size: clamp(41px, 5.25vw, 86px);
+}
+.steps,
+.faq-list {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.fold-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--ink);
+  padding-block: 16px;
+  font: 665 clamp(24px, 2vw, 32px) / 1.18 var(--display);
+  letter-spacing: -0.033em;
+  text-wrap: pretty;
+}
+.fold-trigger > .lucide {
+  stroke-width: 1.6;
+  color: #666b62;
+}
+.fold-toggle {
+  margin-left: auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: #dfe0dc;
+  transition:
+    background-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+.fold-toggle svg {
+  transition: transform 230ms var(--ease-out);
+}
+.fold-trigger[aria-expanded="true"] .fold-toggle {
+  background: var(--signal);
+}
+.fold-trigger[aria-expanded="true"] .fold-toggle svg {
+  transform: rotate(45deg);
+}
+.fold-trigger:active .fold-toggle {
+  transform: scale(0.96);
+  transition-duration: 100ms;
+}
+.fold-content {
+  overflow: clip;
+  height: var(--accordion-panel-height);
+  transition:
+    height 250ms var(--ease-out),
+    opacity 220ms var(--ease-out);
+}
+.fold-content[data-starting-style],
+.fold-content[data-ending-style] {
+  height: 0;
+  opacity: 0;
+}
+.fold-content[data-ending-style] {
+  transition-duration: 180ms;
+}
+.fold-content p {
+  font-size: clamp(16px, 1.34vw, 22px);
+  line-height: 1.57;
+  letter-spacing: -0.016em;
+  color: #494c46;
+  padding: 0 40px 24px 44px;
+  max-width: 40em;
+}
+.fold-content p a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.fold-content p code {
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.process-art {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: clip;
+  border-radius: clamp(18px, 2vw, 32px);
+  background: #e1e1dd;
+}
+.process-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.03);
+  opacity: 0;
+  transition:
+    transform 240ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+.process-art img[data-shown="true"] {
+  transform: scale(1);
+  opacity: 1;
+  z-index: 1;
+}
+.questions {
+  background: #fafaf9;
+}
+.faq-layout {
+  grid-template-columns: 28% 68%;
+  gap: 4%;
+  align-items: start;
+}
+.faq-list {
+  gap: 12px;
+}
+.faq-list > div {
+  background: var(--ground);
+  border-radius: 18px;
+}
+.faq-list .fold-trigger {
+  padding: 22px 28px 22px 34px;
+  font-size: clamp(20px, 1.73vw, 31px);
+}
+.faq-list .fold-content p {
+  padding: 0 76px 30px 34px;
+}
+.end {
+  background: var(--signal);
+  color: #151512;
+}
+.end .landing-width {
+  container-type: inline-size;
+  padding: clamp(50px, 5vw, 90px) 0 clamp(26px, 3vw, 60px);
+}
+.end-actions,
+.end-credits,
+.end-link,
+.end-credits > a {
+  display: flex;
+  align-items: center;
+}
+.end-actions {
+  gap: clamp(24px, 2.75vw, 52px);
+}
+.end-link {
+  font-weight: 600;
+  font-size: clamp(15px, 1.34vw, 20px);
+  letter-spacing: -0.022em;
+  gap: 8px;
+  min-height: 40px;
+}
+.end-link:last-child {
+  margin-left: auto;
+}
+.end-brand {
+  display: flex;
+  gap: 0.22em;
+  align-items: center;
+  justify-content: center;
+  font: 840 17.58cqw / 0.98 var(--display);
+  letter-spacing: -0.058em;
+  margin: 6cqw 0;
+  color: var(--ink);
+}
+.end-credits {
+  justify-content: space-between;
+  gap: 14px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 560;
+  letter-spacing: -0.012em;
+}
+.end-credits > a {
+  gap: 5px;
+  padding-block: 10px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fold-trigger[aria-expanded="false"]:hover .fold-toggle {
+    background: #d2d3ce;
+  }
+  .end-link:hover,
+  .end-credits a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+}
+@media (max-width: 1099px) {
+  .process {
+    grid-template-columns: 48% 46%;
+    gap: 6%;
+  }
+  .process-copy h2 {
+    margin-bottom: 22px;
+  }
+  .fold-trigger {
+    gap: 14px;
+    font-size: 22px;
+    padding-block: 14px;
+  }
+  .fold-content p {
+    padding-inline: 40px 8px;
+  }
+  .fold-toggle {
+    width: 34px;
+    height: 34px;
+  }
+  .faq-layout {
+    grid-template-columns: 21% 75%;
+  }
+  .faq-list .fold-trigger {
+    padding: 20px 22px 20px 26px;
+  }
+  .faq-list .fold-content p {
+    padding-inline: 26px 52px;
+  }
+}
+@media (max-width: 740px) {
+  .process,
+  .faq-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: stretch;
+    padding-block: 62px;
+  }
+  .process-copy h2 {
+    font-size: clamp(36px, 10vw, 56px);
+  }
+  .process-art {
+    width: 100%;
+    max-width: 440px;
+    align-self: center;
+  }
+  .fold-content p {
+    font-size: 16px;
+    padding-inline: 0;
+    padding-bottom: 14px;
+  }
+  .faq-list .fold-trigger {
+    font-size: 19px;
+    letter-spacing: -0.024em;
+    padding: 17px 14px 17px 20px;
+  }
+  .faq-list .fold-content p {
+    font-size: 15px;
+    padding: 0 20px 22px;
+  }
+  .faq-list > div {
+    border-radius: 14px;
+  }
+  .fold-trigger > .lucide {
+    width: 22px;
+  }
+  .fold-trigger {
+    padding-block: 10px;
+  }
+  .fold-toggle svg {
+    width: 20px;
+  }
+  .end-actions {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .end-actions .pill {
+    height: 44px;
+    padding-inline: 16px;
+    font-size: 15px;
+  }
+  .end-actions .end-link {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .end-brand {
+    margin: 10cqw 0 7cqw;
+  }
+  .end-credits {
+    font-size: 13px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 410px) {
+  .end-actions {
+    gap: 12px;
+  }
+  .end-actions .end-link:last-child {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 8px;
+  }
+  .end-credits svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-art img,
+  .fold-trigger:active .fold-toggle {
+    transform: none;
+  }
+}

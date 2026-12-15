@@ -1,0 +1,28 @@
+# Personal development tools and settings
+/.agents/
+/.claude/
+/skills-lock.json
+/.taste-skill/
+.idea/
+.vscode/
+.DS_Store
+.env*
+!.env.example
+
+# Build, test and temporary files
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+coverage/
+test-results/
+playwright-report/
+*.log
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+/.cache-art/
