@@ -51,9 +51,3 @@ print(doc.pages[0].source)
 ## Limits
 
 The browser accepts one file at a time, up to 50 MiB, 40 PDF pages, and 48 megapixels per image. Use an unlocked PDF. For longer documents or batches, use the CLI. Printed Latin text works best. Check names, numbers, handwriting, equations, and complex tables against the original.
-
-## Credits
-
-Built by [Abiel7](https://github.com/Abiel7), inspired by [afizs/docnano](https://github.com/afizs/docnano). The code and [Indra Tiny v1 weights](https://huggingface.co/datalab-to/indra-tiny/tree/v1) are licensed under Apache 2.0. See [NOTICE](NOTICE), [THIRD_PARTY](THIRD_PARTY), and the [model checksums](src/doctiny/weights/SHA256SUMS).
-
-The sample documents are fictional. The report includes [Moraine Lake 17092005 by Gorgo](https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg), released into the public domain.
