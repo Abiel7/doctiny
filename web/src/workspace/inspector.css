@@ -276,18 +276,27 @@
 }
 .table-wrap {
   overflow-x: auto;
+  scrollbar-width: thin;
 }
 .page-preview table {
   border-collapse: collapse;
   font-size: 13px;
   min-width: 100%;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: normal;
+  line-height: 1.45;
 }
 .page-preview td,
 .page-preview th {
-  padding: 8px 12px;
+  padding: 8px 9px;
   border: 1px solid var(--app-line);
+  vertical-align: top;
+}
+.page-preview [data-amount] {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
 }
 .page-preview th {
   background: var(--app-ground);

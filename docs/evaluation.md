@@ -1,6 +1,6 @@
 # Comparing Indra Tiny and OCRia-nano-1.5
 
-Open **Compare** in DocTiny. Start with **Oslo & Bærum → All pages → Oslo · Welfare charges**. The top of page 3 finishes a table that began on an earlier page. One reader preserves it as a separate table. Select **Markdown** to see what each reader returned. Select the page image to enlarge it.
+Open **Compare** in DocTiny. Start with **Oslo & Bærum → All pages → Oslo · Welfare charges**. The top of page 3 finishes a table that began on an earlier page. Select **Markdown** to see how each reader pairs ages with prices. For two different misses on the same page, choose **Research papers → ParseBench · Scoring**. Select the page image to enlarge it.
 
 ## Saved browser run
 
@@ -8,14 +8,21 @@ These are counts of specific checks passed in Chromium 160.0.8195.19 on Linux. T
 
 | Input | Pages | Indra Tiny v1 | OCRia-nano-1.5 |
 | --- | ---: | ---: | ---: |
-| [Oslo and Bærum](../web/public/evaluations/norway.json) | 6 | 47 / 48 | 48 / 48 |
+| [Oslo and Bærum](../web/public/evaluations/norway.json) | 6 | 48 / 48 | 48 / 48 |
 | [Research papers](../web/public/evaluations/papers.json) | 2 | 15 / 16 | 15 / 16 |
-| [Financial schedules and water report](../web/public/evaluations/forms.json) | 2 | 14 / 16 | 16 / 16 |
-| **All pages** | **10** | **76 / 80** | **79 / 80** |
+| [Financial schedules and water report](../web/public/evaluations/forms.json) | 2 | 16 / 16 | 16 / 16 |
+| **All pages** | **10** | **79 / 80** | **79 / 80** |
 
-- **Oslo and Bærum.** Indra Tiny returned one structured table on the welfare page. OCRia-nano returned two. Both found the selected prices, the negative changes in childcare fees and the Norwegian names.
+- **Oslo and Bærum.** Both readers preserved two tables on the welfare page. Both found the selected prices, the negative changes in childcare fees and the Norwegian names.
 - **Research papers.** On the scanned ParseBench page, Indra Tiny missed the equation label `(6)`. OCRia-nano missed the row pairing `text_simple` with `170`. The two scores hide different errors.
-- **Financial schedules.** OCRia-nano retained the two-column spans over direct insurance and reinsurance. Indra Tiny lost those spans. Both passed all eight checks on the tilted water report.
+- **Financial schedules.** Both readers retained the two-column spans over direct insurance and reinsurance. Both passed all eight checks on the tilted water report.
+
+## What changed after the first run
+
+The [original browser run](https://github.com/Abiel7/doctiny/tree/2dc38189f28a30fe4d0b4cd5b5c45b4d8effed82/web/public/evaluations) scored 76/80 for DocTiny and 79/80 for LiteParse. We used these examples to improve DocTiny. The input files, model weights and 80 checks stayed the same.
+
+- The reader initially discarded three age brackets as page headers. It now [checks for a continuation table](../web/src/ocr/refine.ts) when each label aligns with a price and the amounts share a right edge.
+- The financial schedules initially lost both merged headers. A [grid reconstruction step](../web/src/ocr/ruled-grid.ts) now follows continuous borders in a PDF with a text layer. It checks each merged cell's perimeter and falls back to the model when lines are ambiguous. This also keeps multiline notes in the last column of Oslo's parking table.
 
 A passing check only confirms the selected detail. For instance, preserving the three parking rates for a large residential building says little about line breaks in a long note further down the page. The examples and checks were selected by hand during development. This small set is useful for spotting regressions. It cannot estimate overall OCR accuracy, character error rates, speed or performance on unseen documents.
 

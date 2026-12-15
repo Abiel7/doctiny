@@ -2,6 +2,7 @@ import type { Cell, Line, Table, Word } from "./document"
 import { centerX, centerY, groupRows, mean, median, union } from "./geometry"
 import type { Surface } from "./raster"
 import { betweenGroups, clusters } from "./relations"
+import { ruledGrid } from "./ruled-grid"
 import { floats, load } from "./runtime"
 import { tableInput } from "./table-features"
 
@@ -140,10 +141,13 @@ export function regularGrid(lines: Line[]): Table | null {
 export async function reconstruct(page: Surface, gray: Uint8Array, lines: Line[]) {
   const words = lines.flatMap((line) => line.words)
   const fallback = regularGrid(lines)
-  if (words.length < 2 || words.length > 384) return fallback
+  if (words.length < 2 || words.length > 384)
+    return ruledGrid(gray, page.width, lines, 1) ?? fallback
   const [model, input] = await Promise.all([load("rel"), tableInput(page, gray, lines)])
   const { pair, tag } = await model.run(input)
   const prediction = decodeTable(words, floats(pair), floats(tag))
+  const ruled = ruledGrid(gray, page.width, lines, prediction?.headerRows ?? 1)
+  if (ruled) return ruled
   if (
     fallback &&
     prediction &&

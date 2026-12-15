@@ -26,6 +26,8 @@ Open the local address printed by Vite. Press the orange scanner button to read 
 
 The React frontend uses TanStack Router and Query. PDF.js reads selectable text, and ONNX Runtime Web runs recognition and layout in a worker. The six Indra Tiny models total **975,039 bytes**. The runtime, fonts and PDF reader are separate assets. The app serves everything the reader needs locally.
 
+![The Oslo parking page beside the table extracted in DocTiny](assets/workspace.png)
+
 ## Try a harder document
 
 Select **Oslo & Bærum** in the workspace to open a [six-page municipal packet](web/public/samples/oslo-baerum.pdf). The first four pages retain their original PDF text. The last two are image-only scans. Look for parking zones, decimal commas, changes in kindergarten fees, and the difference between `ø` and `o`.
@@ -38,7 +40,7 @@ Open **Compare** or go to `/#/compare`. Choose **All pages** to see where Datala
 
 ![DocTiny showing results for six pages from Oslo and Bærum](assets/comparison.png)
 
-The saved browser run is included. The two readers passed **47 and 48 of 48 checks** on the municipal packet. Indra Tiny missed a separate table at the top of Oslo’s welfare page. These are selected checks on specific documents. [See all 80 checks, results and reproduction steps](docs/evaluation.md).
+Both readers passed **48 of 48 checks** on the municipal packet. On the scanned ParseBench page, Indra Tiny missed an equation number, while OCRia-nano missed a row label paired with its value. [Inspect all 80 checks, the first run and what changed](docs/evaluation.md).
 
 **Run both** starts a new comparison on your device. The first run downloads about 55 MB of optional weights from Hugging Face under the [OCRia-nano model license](web/public/notices/OCRia-nano.txt). **Test a file** compares your own PDF of up to six pages or a single image. Your file stays in the browser.
 
@@ -63,6 +65,10 @@ doc = reader.read("web/public/samples/alpine-lakes.pdf")
 print(doc.markdown)
 print(doc.pages[0].source)
 ```
+
+## Develop
+
+See the [template guide](docs/developing.md) for the source layout, local checks, sample generation and Blender artwork. The browser tests run against a production build and block external document requests.
 
 ## Limits
 

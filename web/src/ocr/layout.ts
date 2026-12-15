@@ -86,6 +86,24 @@ export function joinLines(lines: string[]) {
   }, "")
 }
 
+// PDF producers often place the item number in a separate text object.
+// Only fold wrapped lines when they align with the body of a numbered item.
+export function listText(lines: Line[]) {
+  const original = () => lines.map((l) => l.text).join("\n")
+  const items: string[][] = []
+  let indent = 0
+  for (const row of groupRows(lines)) {
+    const [first, ...rest] = row
+    if (/^\d{1,3}[.)]$/.test(first.text) && rest.length) {
+      indent = rest[0].box[0]
+      items.push([row.map((l) => l.text).join(" ")])
+    } else if (items.length && Math.abs(first.box[0] - indent) < height(first.box)) {
+      items[items.length - 1].push(row.map((l) => l.text).join(" "))
+    } else return original()
+  }
+  return items.map(joinLines).join("\n")
+}
+
 export function blocksFromGroups(groups: Group[]): Block[] {
   const headings = groups.filter((g) => g.kind === "heading")
   const tallest = Math.max(...headings.map((g) => height(g.lines[0].box)))
@@ -93,9 +111,11 @@ export function blocksFromGroups(groups: Group[]): Block[] {
     const box = union(lines.map((l) => l.box))
     const texts = lines.map((line) => line.text)
     const text =
-      kind === "list" || kind === "form" || kind === "contents" || kind === "table"
-        ? texts.join("\n")
-        : joinLines(texts)
+      kind === "list"
+        ? listText(lines)
+        : kind === "form" || kind === "contents" || kind === "table"
+          ? texts.join("\n")
+          : joinLines(texts)
     const base = { box, text, lines }
     if (kind === "heading")
       return { ...base, kind, level: height(lines[0].box) >= tallest * 0.9 ? 1 : 2 }

@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright"
 import type { Page } from "@playwright/test"
 import { expect, sample, test } from "./site"
 
-test("inspect the Oslo welfare miss, download the run and keep the page in the reader", async ({
+test("inspect the Oslo welfare tables, download the run and keep the page in the reader", async ({
   page,
   requests,
 }) => {
@@ -12,17 +12,18 @@ test("inspect the Oslo welfare miss, download the run and keep the page in the r
   await expect(page.getByRole("heading", { name: "Oslo · Parking zones" })).toBeVisible()
   await expect(page.getByText("Saved run", { exact: true })).toBeVisible()
   await page.getByRole("tab", { name: "All pages" }).click()
-  await expect(page.locator(".score-totals .metric-value")).toHaveText(["47 / 48", "48 / 48"])
+  await expect(page.locator(".score-totals .metric-value")).toHaveText(["48 / 48", "48 / 48"])
   await page.getByRole("button", { name: /Oslo · Welfare charges/ }).click()
   await expect(page.getByRole("heading", { name: "Oslo · Welfare charges" })).toBeVisible()
-  const missing = page.getByRole("row", { name: /Separate tables/ })
-  await expect(missing.getByRole("cell")).toHaveText(["Missed", "Passed"])
+  const tables = page.getByRole("row", { name: /Separate tables/ })
+  await expect(tables.getByRole("cell")).toHaveText(["Passed", "Passed"])
   await page.getByRole("button", { name: "Enlarge original" }).click()
   await expect(page.getByRole("dialog").getByRole("img")).toHaveAttribute("src", /norway-3\.webp$/)
   await page.keyboard.press("Escape")
   await page.getByRole("tab", { name: "Markdown" }).click()
   for (const name of ["Indra Tiny", "OCRia-nano-1.5"]) {
     const view = page.getByRole("region", { name, exact: true })
+    await expect(view.locator("pre")).toContainText("Barn 6-10 år")
     await expect(view.locator("pre")).toContainText("Lassonløkken")
     await expect(view.locator("table")).toHaveCount(0)
   }
@@ -42,6 +43,12 @@ test("inspect the Oslo welfare miss, download the run and keep the page in the r
   expect(requests.some((path) => /\.(onnx|wasm)(\?|$)/.test(path))).toBe(false)
   await page.getByRole("link", { name: "Open in reader" }).click()
   await expect(page.locator(".code-view")).toContainText("Velferdsetaten")
+  await page.getByRole("button", { name: "Preview Markdown" }).click()
+  await expect(page.locator(".page-preview table")).toHaveCount(2)
+  await expect(page.getByRole("row", { name: /Barn 6-10 år/ }).getByRole("cell")).toHaveText([
+    "Barn 6-10 år",
+    "4 267",
+  ])
   await page.getByRole("tab", { name: "Text" }).click()
   await page.getByRole("button", { name: "Previous page" }).click()
   await page.getByRole("link", { name: "Compare", exact: true }).click()
@@ -84,6 +91,13 @@ test("phone navigation reaches each packet and keeps the results within the view
   await page.getByRole("button", { name: "Next page" }).click()
   await expect(page.getByRole("heading", { name: "ParseBench · Scoring" })).toBeVisible()
   await expect(page.locator(".checks-grid .metric-value")).toHaveText(["7 / 8", "7 / 8"])
+  await expect(page.getByRole("row", { name: /Mathematical labels/ }).getByRole("cell")).toHaveText(
+    ["Missed", "Passed"],
+  )
+  await expect(page.getByRole("row", { name: /Simple-text row/ }).getByRole("cell")).toHaveText([
+    "Passed",
+    "Missed",
+  ])
   await page.getByRole("button", { name: /Tables & scans/ }).click()
   await expect(page.getByRole("heading", { name: "Expense schedules" })).toBeVisible()
   await page.setViewportSize({ width: 320, height: 680 })
@@ -91,7 +105,7 @@ test("phone navigation reaches each packet and keeps the results within the view
     await page.getByRole("tab", { name }).click()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   }
-  await expect(page.locator(".score-totals .metric-value")).toHaveText(["14 / 16", "16 / 16"])
+  await expect(page.locator(".score-totals .metric-value")).toHaveText(["16 / 16", "16 / 16"])
 })
 
 async function audit(page: Page) {

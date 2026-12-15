@@ -71,7 +71,7 @@ describe("document checks", () => {
 })
 
 describe("saved comparisons", () => {
-  const totals = { norway: [47, 48], papers: [15, 15], forms: [14, 16] }
+  const totals = { norway: [48, 48], papers: [15, 15], forms: [16, 16] }
   for (const id of suiteIds) {
     it(`scores the exact ${id} PDF and includes a preview and eight checks per page`, () => {
       const { filename, pages } = sampleById(id)

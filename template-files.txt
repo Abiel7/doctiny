@@ -8,8 +8,10 @@ THIRD_PARTY
 assets/comparison.png
 assets/icon.svg
 assets/landing.png
+assets/workspace.png
 benchmark.config.ts
 biome.json
+docs/developing.md
 docs/evaluation.md
 docs/sources.md
 index.html
@@ -47,6 +49,7 @@ tests/python/test_reader.py
 tests/unit/comparison.test.ts
 tests/unit/ocr.test.ts
 tests/unit/output.test.ts
+tests/unit/ruled-grid.test.ts
 tsconfig.json
 uv.lock
 vite.config.ts
@@ -112,6 +115,7 @@ web/src/ocr/read.ts
 web/src/ocr/recognize.ts
 web/src/ocr/refine.ts
 web/src/ocr/relations.ts
+web/src/ocr/ruled-grid.ts
 web/src/ocr/runtime.ts
 web/src/ocr/table-features.ts
 web/src/ocr/tables.ts

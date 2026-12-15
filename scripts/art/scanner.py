@@ -25,7 +25,8 @@ def rgb(code):
 
 def material(name, code, rough=0.38, metal=0, grain=0, glow=0):
     m = bpy.data.materials.new(name)
-    m.use_nodes = True
+    if m.node_tree is None:
+        m.use_nodes = True
     nt = m.node_tree
     shader = nt.nodes.get("Principled BSDF")
     shader.inputs["Base Color"].default_value = rgb(code)
@@ -392,7 +393,8 @@ floor = box("Studio floor", (0, 0, -0.05), (200, 200, 0.1), 1, porcelain, 0.004)
 floor.is_shadow_catcher = True
 world = bpy.data.worlds.new("Studio")
 scene.world = world
-world.use_nodes = True
+if world.node_tree is None:
+    world.use_nodes = True
 world.node_tree.nodes["Background"].inputs["Color"].default_value = rgb("ecf2ff")
 world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.33
 lamp("Key", (-4.8, -3.6, 9.1), 910, 4.3, color=(1, 0.967, 0.93))

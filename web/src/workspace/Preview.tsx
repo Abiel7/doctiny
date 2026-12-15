@@ -1,5 +1,9 @@
 import type { Block, Page, Table } from "../ocr/document"
 
+// Keep currency, percentages and grouped digits together while allowing
+// descriptions, legal references and footnotes to wrap within their column.
+const amount = /^(?:kr\.?\s*|[$€£])?[(+−-]?\d[\d\s.\u2019,]*[)%]?$/iu
+
 function TableView({ table }: { table: Table }) {
   const rows = Array.from({ length: table.rows }, (_, number) => ({
     number,
@@ -7,7 +11,8 @@ function TableView({ table }: { table: Table }) {
   }))
   for (const cell of table.cells) rows[cell.row].cells.push(cell)
   return (
-    <div className="table-wrap">
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users need to scroll wide tables.
+    <div className="table-wrap" tabIndex={0}>
       {table.preface && <p>{table.preface}</p>}
       <table>
         <tbody>
@@ -16,7 +21,12 @@ function TableView({ table }: { table: Table }) {
             return (
               <tr key={number}>
                 {cells.map((cell) => (
-                  <Cell key={cell.column} colSpan={cell.columnSpan} rowSpan={cell.rowSpan}>
+                  <Cell
+                    key={cell.column}
+                    colSpan={cell.columnSpan}
+                    rowSpan={cell.rowSpan}
+                    data-amount={amount.test(cell.text) || undefined}
+                  >
                     {cell.text}
                   </Cell>
                 ))}
