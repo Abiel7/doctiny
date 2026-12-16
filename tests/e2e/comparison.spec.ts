@@ -75,9 +75,39 @@ test("private file selection, cancellation and returning to the saved run", asyn
   await expect(page.getByText("Evaluation stopped.")).toBeVisible()
   expect(page.url()).not.toContain("confidential")
   expect(requests.join(" ")).not.toContain("confidential")
+  expect(requests.every((path) => !path.includes("/studio/"))).toBe(true)
   await page.getByRole("button", { name: "Close file", exact: true }).click()
   await expect(page.getByText("Saved run", { exact: true })).toBeVisible()
   await expect(page.getByText("Evaluation stopped.")).toHaveCount(0)
+})
+
+test("a damaged model download leaves the saved run available", async ({
+  page,
+  context,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "Check the pinned model loader once.")
+  let intercepted = 0
+  await context.route(
+    "https://huggingface.co/llamaindex/OCRia-nano/resolve/v1.5.1/**",
+    async (route) => {
+      expect(route.request().method()).toBe("GET")
+      intercepted++
+      await route.fulfill({
+        body: "truncated",
+        headers: { "access-control-allow-origin": "*" },
+      })
+    },
+  )
+  await page.goto("./#/compare?sample=forms")
+  await page.getByRole("button", { name: "Run both" }).click()
+  expect(intercepted).toBe(0)
+  await page.getByRole("button", { name: "Start evaluation" }).click()
+  await expect(page.getByText(/Couldn’t load the OCRia-nano models/)).toBeVisible({
+    timeout: 90000,
+  })
+  await expect(page.locator(".run-status")).toHaveText("Saved run")
+  expect(intercepted).toBeGreaterThan(0)
 })
 
 test("phone navigation reaches each packet and keeps the results within the viewport", async ({

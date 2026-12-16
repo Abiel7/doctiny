@@ -9,6 +9,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router"
 import { StrictMode, useEffect } from "react"
+import { preload } from "react-dom"
 import { createRoot } from "react-dom/client"
 import { Toaster } from "sonner"
 import { z } from "zod"
@@ -88,6 +89,9 @@ const router = createRouter({
     </div>
   ),
 })
+if (router.state.location.pathname === "/") {
+  preload("./studio/scanner.webp", { as: "image", type: "image/webp", fetchPriority: "high" })
+}
 declare module "@tanstack/react-router" {
   interface Register {
     router: typeof router

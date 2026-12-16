@@ -12,6 +12,7 @@
 # Build, test and temporary files
 node_modules/
 dist/
+/out/
 *.tsbuildinfo
 .vite/
 coverage/

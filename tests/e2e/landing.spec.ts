@@ -82,9 +82,13 @@ test("the public template contains the runtime and source without development fi
   const file = await event
   expect(file.suggestedFilename()).toBe("doctiny-template.zip")
   const files = Object.keys(unzipSync(await readFile(await file.path())))
+  const manifest = (await readFile("template-files.txt", "utf8")).trim().split(/\r?\n/)
+  expect(files.toSorted()).toEqual(manifest.map((path) => `doctiny/${path}`).toSorted())
   expect(files).toContain("doctiny/README.md")
   expect(files).toContain("doctiny/web/src/main.tsx")
   expect(files).toContain("doctiny/src/doctiny/cli.py")
+  expect(files).toContain("doctiny/web/public/samples/oslo-baerum.pdf")
+  expect(files).toContain("doctiny/web/public/evaluations/norway.json")
   expect(files.filter((path) => path.endsWith(".onnx"))).toHaveLength(6)
   expect(files.every((path) => path.startsWith("doctiny/") && !path.includes(".."))).toBeTruthy()
   expect(files.join("\n")).not.toMatch(
