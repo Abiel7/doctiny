@@ -1,0 +1,1294 @@
+{
+  "date": "2026-12-15",
+  "cpu": "AMD Ryzen 9 5900HS",
+  "system": "Linux x86_64",
+  "baseline": "84067de",
+  "python": "3.12.16",
+  "sha256": {
+    "scripts/cpu_eval.py": "61c1e28194d0cbae80d069d924523cf2f0550278354b496ccb06f04e0fa4a99a",
+    "scripts/cpu_holdout.py": "a07e73b4f309bf0bc42005966bfd85727234a8824c2a8ad61c2768c130b170b6",
+    "scripts/challenges.py": "5dc91e367bf44c9b671f2cee3c05dacc579351b6398384e739bd940839440a73",
+    "uv.lock": "fdc3c1a29fe0c794dfd23e057921f4cab41f1460be2229c8cadc0b7b1b93996f",
+    "web/public/samples/studio-invoice.png": "99833e2be6f19232a33221327c57f6674fd5d153fc3d54133ea3e8589505eb2a"
+  },
+  "weights_sha256": {
+    "doctiny": {
+      "det.onnx": "3b7af3238a3fdc7edb042a169b977bcc9fa24675ba89d580e0603c4ba4132c82",
+      "order.onnx": "bed19d0e6d1fdc4b536d920765efdcd68362c9a81033c1e793b39720d88b064c",
+      "orient.onnx": "1d3b50d64ac37774475db48511ae2c0e8819e0728df3af43bde4dd5138773592",
+      "rec.onnx": "b8606c991c411b4f7c95dbe0b87d4de952bcb1fe418190ddfbc53a5080d17019",
+      "tsr_rel.onnx": "587225948bd8dd39be9cdb41d932084dd35a33f16258cba2cc2609059899a0a1",
+      "tsr_split.onnx": "644528ba4c613967dad4ad2b3d7c71e59b7a193b7f785b23858d14bff9425371"
+    },
+    "ocria": {
+      "det.onnx": "1b02389ed66947eedf208dbf8547491d8c03a929b4e17b9529a9b601a21f7f83",
+      "rec_cjk.onnx": "369272ef08815c473f99c54f7835ccb9efe3c30f44ae0ee140cd30cf04bfd266",
+      "rec_cjk.u8.onnx": "562afe15244a2ec8d82f09b892d3b876acc332b240893cf2790282a7345eeec8",
+      "rec_latin.onnx": "5e97fcd6a2ce80dc0dbf7f5765d1536344dd6f89bb83444861b6d9432940db10",
+      "rec_latin.u8.onnx": "30cae919d054ab25a4cd161d268b3c8b54001d5a360fccb5a7c7385be3874508",
+      "rec_rtl.onnx": "672586fdadcd5666887eafa9b58809644ec2e6d966884b3fcb16f2dfe6ed1637",
+      "rec_rtl.u8.onnx": "4f92a254ee7bdfc51adbcd91daa0b0275cc19fb6cb9014da154d646b182f1629",
+      "rec_world.onnx": "48ecf28f1643f8a606e9fb15a523ef5480bc69d552a6fff70062262286ad588a",
+      "rec_world.u8.onnx": "c997093d4b5102b11bf0f3974fcff649496c65677436ad1ead321af7c3b82f9e",
+      "router.onnx": "daccb2e3ce3891b7cb95037ada3861e05fd288d7678d2a1e662d9483e04dd361",
+      "tablenet.onnx": "29835cbe0fb30eef1594b255fa474d2bffc261c01439dd6a6c4b8bb38aedfeba",
+      "tablenet_axial.bin": "de72d28d308d8fac68c7d7277312abab36ba35a2c53fd71c79bdf6f149727921"
+    },
+    "sumo": {
+      "det.onnx": "78bed24595282cb897e1cd51e09fb620b85a0f8a7551d81cd640c49e933bf86e",
+      "rec.onnx": "8db35a6113fab67651cda4f146899ca8fc4a0475d95f324b03964ec6519d2d2d"
+    },
+    "paddle": {
+      "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    }
+  },
+  "scans": {
+    "cpu_affinity": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "inputs": {
+      "charges.png": "fa1d669d02c5cffb53b1013f9401d6eb97c858226dc85c571930aa5be05f1c11",
+      "charges.txt": "f91a82a993e2ab1991cfee7c3789f7f4caffeb86dca13af794096caba672f488",
+      "households.png": "b5a80988772d662007ca3e5692e99bea6e8bd60a3bd0cf261239017e06572a94",
+      "households.txt": "d0cfd0bf626201a772db87e81f205a44890c993b2f41ab9e19981a78031bfaaf",
+      "meters.png": "2227d2fca5030b2c3fe664e379016cb4fcbb6301ffb82c7a8822cb350a198fe0",
+      "meters.txt": "618046387fce648b6a75636ff921c9375d8ca32e4aa54036de00ed0bc70305af",
+      "paper.png": "0839d301b54eb810e089f350db62acef83ca4c5f3558cca2dd33dcec9a1bf0ab",
+      "paper.txt": "121dd33056743299be84b7b7a5d36f2d3d1c91427193904260c603219d3494c4",
+      "parking.png": "083d83b9fffd015b497cd8e85fb2d31b9835e527ed4336105d6fb28724143e9f",
+      "parking.txt": "3dd3cede50a919554d158e5cd2dfeb571aa10195479a2db97db63c984d3ce711",
+      "reservoir.png": "ee38c365a0a0bd73619ab2f6611eb3b46e444fd6d275a46235656f7299e60752",
+      "reservoir.txt": "485f4ec0a5bd19fc7d0eacb324194438c8a7d6c1e80711871d0cdcda05803acd"
+    },
+    "runs": {
+      "baseline": [
+        {
+          "weights": {
+            "det.onnx": 114083,
+            "order.onnx": 279738,
+            "orient.onnx": 60475,
+            "rec.onnx": 298242,
+            "tsr_rel.onnx": 143693,
+            "tsr_split.onnx": 78808
+          },
+          "startup_ms": 1975,
+          "pages": {
+            "charges": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 0,
+              "ms": 1236.7,
+              "peak_kib": 196676
+            },
+            "meters": {
+              "token_f1": 0.99699,
+              "rows": 0,
+              "expected": 14,
+              "ms": 1536.0,
+              "peak_kib": 223364
+            },
+            "paper": {
+              "token_f1": 0.91858,
+              "rows": 8,
+              "expected": 8,
+              "ms": 2005.7,
+              "peak_kib": 369932
+            },
+            "reservoir": {
+              "token_f1": 0.99822,
+              "rows": 8,
+              "expected": 9,
+              "ms": 950.8,
+              "peak_kib": 369932
+            },
+            "parking": {
+              "token_f1": 0.98246,
+              "rows": 8,
+              "expected": 8,
+              "ms": 1181.6,
+              "peak_kib": 369932
+            },
+            "households": {
+              "token_f1": 0.99653,
+              "rows": 0,
+              "expected": 25,
+              "ms": 2117.4,
+              "peak_kib": 369932
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 114083,
+            "order.onnx": 279738,
+            "orient.onnx": 60475,
+            "rec.onnx": 298242,
+            "tsr_rel.onnx": 143693,
+            "tsr_split.onnx": 78808
+          },
+          "startup_ms": 1370,
+          "pages": {
+            "charges": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 0,
+              "ms": 954.5,
+              "peak_kib": 186136
+            },
+            "meters": {
+              "token_f1": 0.99699,
+              "rows": 0,
+              "expected": 14,
+              "ms": 1458.3,
+              "peak_kib": 235048
+            },
+            "paper": {
+              "token_f1": 0.91858,
+              "rows": 8,
+              "expected": 8,
+              "ms": 1996.3,
+              "peak_kib": 335612
+            },
+            "reservoir": {
+              "token_f1": 0.99822,
+              "rows": 8,
+              "expected": 9,
+              "ms": 989.8,
+              "peak_kib": 335612
+            },
+            "parking": {
+              "token_f1": 0.98246,
+              "rows": 8,
+              "expected": 8,
+              "ms": 1138.4,
+              "peak_kib": 335612
+            },
+            "households": {
+              "token_f1": 0.99653,
+              "rows": 0,
+              "expected": 25,
+              "ms": 1834.6,
+              "peak_kib": 335612
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 114083,
+            "order.onnx": 279738,
+            "orient.onnx": 60475,
+            "rec.onnx": 298242,
+            "tsr_rel.onnx": 143693,
+            "tsr_split.onnx": 78808
+          },
+          "startup_ms": 2075,
+          "pages": {
+            "charges": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 0,
+              "ms": 940.0,
+              "peak_kib": 194876
+            },
+            "meters": {
+              "token_f1": 0.99699,
+              "rows": 0,
+              "expected": 14,
+              "ms": 1121.8,
+              "peak_kib": 235840
+            },
+            "paper": {
+              "token_f1": 0.91858,
+              "rows": 8,
+              "expected": 8,
+              "ms": 1850.0,
+              "peak_kib": 424056
+            },
+            "reservoir": {
+              "token_f1": 0.99822,
+              "rows": 8,
+              "expected": 9,
+              "ms": 1308.9,
+              "peak_kib": 424056
+            },
+            "parking": {
+              "token_f1": 0.98246,
+              "rows": 8,
+              "expected": 8,
+              "ms": 1333.0,
+              "peak_kib": 424056
+            },
+            "households": {
+              "token_f1": 0.99653,
+              "rows": 0,
+              "expected": 25,
+              "ms": 1703.3,
+              "peak_kib": 424056
+            }
+          }
+        }
+      ],
+      "doctiny": [
+        {
+          "weights": {
+            "det.onnx": 114083,
+            "order.onnx": 279738,
+            "orient.onnx": 60475,
+            "rec.onnx": 298242,
+            "tsr_rel.onnx": 143693,
+            "tsr_split.onnx": 78808
+          },
+          "startup_ms": 1181,
+          "pages": {
+            "charges": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 0,
+              "ms": 774.8,
+              "peak_kib": 190828
+            },
+            "meters": {
+              "token_f1": 0.99699,
+              "rows": 14,
+              "expected": 14,
+              "ms": 1117.0,
+              "peak_kib": 239520
+            },
+            "paper": {
+              "token_f1": 0.91858,
+              "rows": 8,
+              "expected": 8,
+              "ms": 1400.5,
+              "peak_kib": 392352
+            },
+            "reservoir": {
+              "token_f1": 0.99822,
+              "rows": 8,
+              "expected": 9,
+              "ms": 873.7,
+              "peak_kib": 392352
+            },
+            "parking": {
+              "token_f1": 0.98246,
+              "rows": 8,
+              "expected": 8,
+              "ms": 945.7,
+              "peak_kib": 392352
+            },
+            "households": {
+              "token_f1": 0.99653,
+              "rows": 25,
+              "expected": 25,
+              "ms": 1691.3,
+              "peak_kib": 392352
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 114083,
+            "order.onnx": 279738,
+            "orient.onnx": 60475,
+            "rec.onnx": 298242,
+            "tsr_rel.onnx": 143693,
+            "tsr_split.onnx": 78808
+          },
+          "startup_ms": 1550,
+          "pages": {
+            "charges": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 0,
+              "ms": 1313.5,
+              "peak_kib": 196848
+            },
+            "meters": {
+              "token_f1": 0.99699,
+              "rows": 14,
+              "expected": 14,
+              "ms": 1400.4,
+              "peak_kib": 241320
+            },
+            "paper": {
+              "token_f1": 0.91858,
+              "rows": 8,
+              "expected": 8,
+              "ms": 1493.5,
+              "peak_kib": 395548
+            },
+            "reservoir": {
+              "token_f1": 0.99822,
+              "rows": 8,
+              "expected": 9,
+              "ms": 1113.4,
+              "peak_kib": 395548
+            },
+            "parking": {
+              "token_f1": 0.98246,
+              "rows": 8,
+              "expected": 8,
+              "ms": 1084.3,
+              "peak_kib": 395548
+            },
+            "households": {
+              "token_f1": 0.99653,
+              "rows": 25,
+              "expected": 25,
+              "ms": 1625.1,
+              "peak_kib": 395548
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 114083,
+            "order.onnx": 279738,
+            "orient.onnx": 60475,
+            "rec.onnx": 298242,
+            "tsr_rel.onnx": 143693,
+            "tsr_split.onnx": 78808
+          },
+          "startup_ms": 1284,
+          "pages": {
+            "charges": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 0,
+              "ms": 908.4,
+              "peak_kib": 201748
+            },
+            "meters": {
+              "token_f1": 0.99699,
+              "rows": 14,
+              "expected": 14,
+              "ms": 1088.4,
+              "peak_kib": 228176
+            },
+            "paper": {
+              "token_f1": 0.91858,
+              "rows": 8,
+              "expected": 8,
+              "ms": 1501.9,
+              "peak_kib": 394912
+            },
+            "reservoir": {
+              "token_f1": 0.99822,
+              "rows": 8,
+              "expected": 9,
+              "ms": 1090.7,
+              "peak_kib": 394912
+            },
+            "parking": {
+              "token_f1": 0.98246,
+              "rows": 8,
+              "expected": 8,
+              "ms": 945.7,
+              "peak_kib": 394912
+            },
+            "households": {
+              "token_f1": 0.99653,
+              "rows": 25,
+              "expected": 25,
+              "ms": 1813.9,
+              "peak_kib": 394912
+            }
+          }
+        }
+      ],
+      "ocria": [
+        {
+          "weights": {
+            "det.onnx": 1841590,
+            "rec_cjk.onnx": 5549085,
+            "rec_cjk.u8.onnx": 5549085,
+            "rec_latin.onnx": 4923509,
+            "rec_latin.u8.onnx": 4923509,
+            "rec_rtl.onnx": 4725018,
+            "rec_rtl.u8.onnx": 4725018,
+            "rec_world.onnx": 11045186,
+            "rec_world.u8.onnx": 11045186,
+            "router.onnx": 159029,
+            "tablenet.onnx": 25319221,
+            "tablenet_axial.bin": 1731674
+          },
+          "startup_ms": 3851,
+          "pages": {
+            "charges": {
+              "token_f1": 0.98333,
+              "rows": null,
+              "expected": 0,
+              "ms": 2907.8,
+              "peak_kib": 567348
+            },
+            "meters": {
+              "token_f1": 0.97889,
+              "rows": 0,
+              "expected": 14,
+              "ms": 3927.8,
+              "peak_kib": 567348
+            },
+            "paper": {
+              "token_f1": 0.93277,
+              "rows": 5,
+              "expected": 8,
+              "ms": 4533.9,
+              "peak_kib": 577112
+            },
+            "reservoir": {
+              "token_f1": 0.99822,
+              "rows": 8,
+              "expected": 9,
+              "ms": 2504.0,
+              "peak_kib": 577112
+            },
+            "parking": {
+              "token_f1": 0.99222,
+              "rows": 8,
+              "expected": 8,
+              "ms": 6849.2,
+              "peak_kib": 917196
+            },
+            "households": {
+              "token_f1": 0.95909,
+              "rows": 0,
+              "expected": 25,
+              "ms": 4553.1,
+              "peak_kib": 917196
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 1841590,
+            "rec_cjk.onnx": 5549085,
+            "rec_cjk.u8.onnx": 5549085,
+            "rec_latin.onnx": 4923509,
+            "rec_latin.u8.onnx": 4923509,
+            "rec_rtl.onnx": 4725018,
+            "rec_rtl.u8.onnx": 4725018,
+            "rec_world.onnx": 11045186,
+            "rec_world.u8.onnx": 11045186,
+            "router.onnx": 159029,
+            "tablenet.onnx": 25319221,
+            "tablenet_axial.bin": 1731674
+          },
+          "startup_ms": 3128,
+          "pages": {
+            "charges": {
+              "token_f1": 0.98333,
+              "rows": null,
+              "expected": 0,
+              "ms": 4097.3,
+              "peak_kib": 497340
+            },
+            "meters": {
+              "token_f1": 0.97889,
+              "rows": 0,
+              "expected": 14,
+              "ms": 4920.6,
+              "peak_kib": 497340
+            },
+            "paper": {
+              "token_f1": 0.93277,
+              "rows": 5,
+              "expected": 8,
+              "ms": 4691.4,
+              "peak_kib": 497340
+            },
+            "reservoir": {
+              "token_f1": 0.99822,
+              "rows": 8,
+              "expected": 9,
+              "ms": 3072.1,
+              "peak_kib": 515220
+            },
+            "parking": {
+              "token_f1": 0.99222,
+              "rows": 8,
+              "expected": 8,
+              "ms": 7145.8,
+              "peak_kib": 980604
+            },
+            "households": {
+              "token_f1": 0.95909,
+              "rows": 0,
+              "expected": 25,
+              "ms": 4639.8,
+              "peak_kib": 980604
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 1841590,
+            "rec_cjk.onnx": 5549085,
+            "rec_cjk.u8.onnx": 5549085,
+            "rec_latin.onnx": 4923509,
+            "rec_latin.u8.onnx": 4923509,
+            "rec_rtl.onnx": 4725018,
+            "rec_rtl.u8.onnx": 4725018,
+            "rec_world.onnx": 11045186,
+            "rec_world.u8.onnx": 11045186,
+            "router.onnx": 159029,
+            "tablenet.onnx": 25319221,
+            "tablenet_axial.bin": 1731674
+          },
+          "startup_ms": 4176,
+          "pages": {
+            "charges": {
+              "token_f1": 0.98333,
+              "rows": null,
+              "expected": 0,
+              "ms": 2870.3,
+              "peak_kib": 497992
+            },
+            "meters": {
+              "token_f1": 0.97889,
+              "rows": 0,
+              "expected": 14,
+              "ms": 4763.5,
+              "peak_kib": 497992
+            },
+            "paper": {
+              "token_f1": 0.93277,
+              "rows": 5,
+              "expected": 8,
+              "ms": 5554.4,
+              "peak_kib": 497992
+            },
+            "reservoir": {
+              "token_f1": 0.99822,
+              "rows": 8,
+              "expected": 9,
+              "ms": 3550.8,
+              "peak_kib": 497992
+            },
+            "parking": {
+              "token_f1": 0.99222,
+              "rows": 8,
+              "expected": 8,
+              "ms": 6351.7,
+              "peak_kib": 843712
+            },
+            "households": {
+              "token_f1": 0.95909,
+              "rows": 0,
+              "expected": 25,
+              "ms": 5615.8,
+              "peak_kib": 843712
+            }
+          }
+        }
+      ],
+      "sumo": [
+        {
+          "weights": {
+            "det.onnx": 752617,
+            "rec.onnx": 1148133
+          },
+          "startup_ms": 1108,
+          "pages": {
+            "charges": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 0,
+              "ms": 1031.7,
+              "peak_kib": 289208
+            },
+            "meters": {
+              "token_f1": 0.97586,
+              "rows": null,
+              "expected": 14,
+              "ms": 1497.3,
+              "peak_kib": 393204
+            },
+            "paper": {
+              "token_f1": 0.93939,
+              "rows": null,
+              "expected": 8,
+              "ms": 1637.8,
+              "peak_kib": 399524
+            },
+            "reservoir": {
+              "token_f1": 0.99112,
+              "rows": null,
+              "expected": 9,
+              "ms": 1032.9,
+              "peak_kib": 412516
+            },
+            "parking": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 8,
+              "ms": 842.8,
+              "peak_kib": 412516
+            },
+            "households": {
+              "token_f1": 0.9208,
+              "rows": null,
+              "expected": 25,
+              "ms": 1434.3,
+              "peak_kib": 412516
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 752617,
+            "rec.onnx": 1148133
+          },
+          "startup_ms": 1596,
+          "pages": {
+            "charges": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 0,
+              "ms": 805.1,
+              "peak_kib": 289056
+            },
+            "meters": {
+              "token_f1": 0.97586,
+              "rows": null,
+              "expected": 14,
+              "ms": 1275.6,
+              "peak_kib": 389700
+            },
+            "paper": {
+              "token_f1": 0.93939,
+              "rows": null,
+              "expected": 8,
+              "ms": 1625.1,
+              "peak_kib": 398680
+            },
+            "reservoir": {
+              "token_f1": 0.99112,
+              "rows": null,
+              "expected": 9,
+              "ms": 1230.9,
+              "peak_kib": 411996
+            },
+            "parking": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 8,
+              "ms": 1096.7,
+              "peak_kib": 411996
+            },
+            "households": {
+              "token_f1": 0.9208,
+              "rows": null,
+              "expected": 25,
+              "ms": 1271.5,
+              "peak_kib": 411996
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 752617,
+            "rec.onnx": 1148133
+          },
+          "startup_ms": 1204,
+          "pages": {
+            "charges": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 0,
+              "ms": 962.4,
+              "peak_kib": 290384
+            },
+            "meters": {
+              "token_f1": 0.97586,
+              "rows": null,
+              "expected": 14,
+              "ms": 1192.7,
+              "peak_kib": 391424
+            },
+            "paper": {
+              "token_f1": 0.93939,
+              "rows": null,
+              "expected": 8,
+              "ms": 1215.3,
+              "peak_kib": 399396
+            },
+            "reservoir": {
+              "token_f1": 0.99112,
+              "rows": null,
+              "expected": 9,
+              "ms": 1578.1,
+              "peak_kib": 412144
+            },
+            "parking": {
+              "token_f1": 1.0,
+              "rows": null,
+              "expected": 8,
+              "ms": 1075.2,
+              "peak_kib": 412144
+            },
+            "households": {
+              "token_f1": 0.9208,
+              "rows": null,
+              "expected": 25,
+              "ms": 1153.7,
+              "peak_kib": 412144
+            }
+          }
+        }
+      ],
+      "paddle": [
+        {
+          "weights": {
+            "PP-OCRv6_det_small.onnx": 9929594,
+            "PP-OCRv6_rec_small.onnx": 21234383,
+            "ch_ppocr_mobile_v2.0_cls_mobile.onnx": 585532
+          },
+          "startup_ms": 5600,
+          "pages": {
+            "charges": {
+              "token_f1": 0.99499,
+              "rows": null,
+              "expected": 0,
+              "ms": 8736.0,
+              "peak_kib": 640516
+            },
+            "meters": {
+              "token_f1": 0.96976,
+              "rows": null,
+              "expected": 14,
+              "ms": 12035.6,
+              "peak_kib": 711424
+            },
+            "paper": {
+              "token_f1": 0.95238,
+              "rows": null,
+              "expected": 8,
+              "ms": 16219.8,
+              "peak_kib": 711424
+            },
+            "reservoir": {
+              "token_f1": 0.99467,
+              "rows": null,
+              "expected": 9,
+              "ms": 7747.6,
+              "peak_kib": 753428
+            },
+            "parking": {
+              "token_f1": 0.93333,
+              "rows": null,
+              "expected": 8,
+              "ms": 7178.9,
+              "peak_kib": 753428
+            },
+            "households": {
+              "token_f1": 0.92428,
+              "rows": null,
+              "expected": 25,
+              "ms": 11385.5,
+              "peak_kib": 753428
+            }
+          }
+        },
+        {
+          "weights": {
+            "PP-OCRv6_det_small.onnx": 9929594,
+            "PP-OCRv6_rec_small.onnx": 21234383,
+            "ch_ppocr_mobile_v2.0_cls_mobile.onnx": 585532
+          },
+          "startup_ms": 5414,
+          "pages": {
+            "charges": {
+              "token_f1": 0.99499,
+              "rows": null,
+              "expected": 0,
+              "ms": 6885.4,
+              "peak_kib": 640492
+            },
+            "meters": {
+              "token_f1": 0.96976,
+              "rows": null,
+              "expected": 14,
+              "ms": 9875.5,
+              "peak_kib": 711364
+            },
+            "paper": {
+              "token_f1": 0.95238,
+              "rows": null,
+              "expected": 8,
+              "ms": 13777.1,
+              "peak_kib": 711364
+            },
+            "reservoir": {
+              "token_f1": 0.99467,
+              "rows": null,
+              "expected": 9,
+              "ms": 7316.8,
+              "peak_kib": 753240
+            },
+            "parking": {
+              "token_f1": 0.93333,
+              "rows": null,
+              "expected": 8,
+              "ms": 7787.9,
+              "peak_kib": 753240
+            },
+            "households": {
+              "token_f1": 0.92428,
+              "rows": null,
+              "expected": 25,
+              "ms": 10468.2,
+              "peak_kib": 753240
+            }
+          }
+        },
+        {
+          "weights": {
+            "PP-OCRv6_det_small.onnx": 9929594,
+            "PP-OCRv6_rec_small.onnx": 21234383,
+            "ch_ppocr_mobile_v2.0_cls_mobile.onnx": 585532
+          },
+          "startup_ms": 6937,
+          "pages": {
+            "charges": {
+              "token_f1": 0.99499,
+              "rows": null,
+              "expected": 0,
+              "ms": 11344.9,
+              "peak_kib": 640620
+            },
+            "meters": {
+              "token_f1": 0.96976,
+              "rows": null,
+              "expected": 14,
+              "ms": 15560.0,
+              "peak_kib": 711288
+            },
+            "paper": {
+              "token_f1": 0.95238,
+              "rows": null,
+              "expected": 8,
+              "ms": 20184.5,
+              "peak_kib": 711288
+            },
+            "reservoir": {
+              "token_f1": 0.99467,
+              "rows": null,
+              "expected": 9,
+              "ms": 14981.3,
+              "peak_kib": 730276
+            },
+            "parking": {
+              "token_f1": 0.93333,
+              "rows": null,
+              "expected": 8,
+              "ms": 10121.8,
+              "peak_kib": 730276
+            },
+            "households": {
+              "token_f1": 0.92428,
+              "rows": null,
+              "expected": 25,
+              "ms": 13019.1,
+              "peak_kib": 730276
+            }
+          }
+        }
+      ]
+    }
+  },
+  "nubis": {
+    "cpu_affinity": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "inputs": {
+      "1181_1744_1.jpg": "bd17589e3c748e32dfb367003d2cf53617e76a27d1a75889685879a4aebf5513",
+      "1181_1744_1.xml": "102c04c840c83f0a54999c9093da723431d293e3a3e07f536fcd8156e325d452",
+      "17b9_1886_1.jpg": "948607d05c37ebbdf2ca94d4a9af586d7adf5f834446f2d5b3a5fa9844d6235a",
+      "17b9_1886_1.xml": "45f46f6e5ee501081e1c4bcbb9b8ebe99e46f7f87ccba490225ce1f5c168a422",
+      "17zw_1696_1.jpg": "c00a549b463f8fda40d6c97cdd0bac4ef21a91227dc0e25491e0f398c62528b1",
+      "17zw_1696_1.xml": "51f920daf985bdbd667c5bc27e31bf9431d2328a4995ffc9dc07f5482f9f0cc7"
+    },
+    "runs": {
+      "doctiny": [
+        {
+          "weights": {
+            "det.onnx": 114083,
+            "order.onnx": 279738,
+            "orient.onnx": 60475,
+            "rec.onnx": 298242,
+            "tsr_rel.onnx": 143693,
+            "tsr_split.onnx": 78808
+          },
+          "startup_ms": 1352,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.76136,
+              "ms": 667.5,
+              "peak_kib": 227984
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.92764,
+              "ms": 508.8,
+              "peak_kib": 227984
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.67776,
+              "ms": 624.5,
+              "peak_kib": 248464
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 114083,
+            "order.onnx": 279738,
+            "orient.onnx": 60475,
+            "rec.onnx": 298242,
+            "tsr_rel.onnx": 143693,
+            "tsr_split.onnx": 78808
+          },
+          "startup_ms": 1331,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.76136,
+              "ms": 554.9,
+              "peak_kib": 229484
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.92764,
+              "ms": 488.9,
+              "peak_kib": 229484
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.67776,
+              "ms": 585.2,
+              "peak_kib": 229484
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 114083,
+            "order.onnx": 279738,
+            "orient.onnx": 60475,
+            "rec.onnx": 298242,
+            "tsr_rel.onnx": 143693,
+            "tsr_split.onnx": 78808
+          },
+          "startup_ms": 1661,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.76136,
+              "ms": 677.8,
+              "peak_kib": 234316
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.92764,
+              "ms": 553.0,
+              "peak_kib": 234316
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.67776,
+              "ms": 698.4,
+              "peak_kib": 246116
+            }
+          }
+        }
+      ],
+      "ocria": [
+        {
+          "weights": {
+            "det.onnx": 1841590,
+            "rec_cjk.onnx": 5549085,
+            "rec_cjk.u8.onnx": 5549085,
+            "rec_latin.onnx": 4923509,
+            "rec_latin.u8.onnx": 4923509,
+            "rec_rtl.onnx": 4725018,
+            "rec_rtl.u8.onnx": 4725018,
+            "rec_world.onnx": 11045186,
+            "rec_world.u8.onnx": 11045186,
+            "router.onnx": 159029,
+            "tablenet.onnx": 25319221,
+            "tablenet_axial.bin": 1731674
+          },
+          "startup_ms": 3549,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.91535,
+              "ms": 2077.9,
+              "peak_kib": 498580
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.92308,
+              "ms": 2018.0,
+              "peak_kib": 498580
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.87827,
+              "ms": 2171.9,
+              "peak_kib": 498580
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 1841590,
+            "rec_cjk.onnx": 5549085,
+            "rec_cjk.u8.onnx": 5549085,
+            "rec_latin.onnx": 4923509,
+            "rec_latin.u8.onnx": 4923509,
+            "rec_rtl.onnx": 4725018,
+            "rec_rtl.u8.onnx": 4725018,
+            "rec_world.onnx": 11045186,
+            "rec_world.u8.onnx": 11045186,
+            "router.onnx": 159029,
+            "tablenet.onnx": 25319221,
+            "tablenet_axial.bin": 1731674
+          },
+          "startup_ms": 3173,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.91535,
+              "ms": 2526.6,
+              "peak_kib": 499572
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.92308,
+              "ms": 1990.2,
+              "peak_kib": 499572
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.87827,
+              "ms": 2321.8,
+              "peak_kib": 545736
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 1841590,
+            "rec_cjk.onnx": 5549085,
+            "rec_cjk.u8.onnx": 5549085,
+            "rec_latin.onnx": 4923509,
+            "rec_latin.u8.onnx": 4923509,
+            "rec_rtl.onnx": 4725018,
+            "rec_rtl.u8.onnx": 4725018,
+            "rec_world.onnx": 11045186,
+            "rec_world.u8.onnx": 11045186,
+            "router.onnx": 159029,
+            "tablenet.onnx": 25319221,
+            "tablenet_axial.bin": 1731674
+          },
+          "startup_ms": 3209,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.91535,
+              "ms": 2487.2,
+              "peak_kib": 577072
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.92308,
+              "ms": 1532.0,
+              "peak_kib": 577072
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.87827,
+              "ms": 2280.9,
+              "peak_kib": 577072
+            }
+          }
+        }
+      ],
+      "sumo": [
+        {
+          "weights": {
+            "det.onnx": 752617,
+            "rec.onnx": 1148133
+          },
+          "startup_ms": 1096,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.76836,
+              "ms": 916.9,
+              "peak_kib": 285500
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.93657,
+              "ms": 714.4,
+              "peak_kib": 285500
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.66868,
+              "ms": 712.9,
+              "peak_kib": 376716
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 752617,
+            "rec.onnx": 1148133
+          },
+          "startup_ms": 986,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.76836,
+              "ms": 580.5,
+              "peak_kib": 285284
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.93657,
+              "ms": 541.1,
+              "peak_kib": 285284
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.66868,
+              "ms": 905.0,
+              "peak_kib": 373452
+            }
+          }
+        },
+        {
+          "weights": {
+            "det.onnx": 752617,
+            "rec.onnx": 1148133
+          },
+          "startup_ms": 949,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.76836,
+              "ms": 865.2,
+              "peak_kib": 285992
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.93657,
+              "ms": 558.7,
+              "peak_kib": 285992
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.66868,
+              "ms": 614.9,
+              "peak_kib": 376696
+            }
+          }
+        }
+      ],
+      "paddle": [
+        {
+          "weights": {
+            "PP-OCRv6_det_small.onnx": 9929594,
+            "PP-OCRv6_rec_small.onnx": 21234383,
+            "ch_ppocr_mobile_v2.0_cls_mobile.onnx": 585532
+          },
+          "startup_ms": 5598,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.81197,
+              "ms": 6913.5,
+              "peak_kib": 651360
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.93482,
+              "ms": 5223.1,
+              "peak_kib": 651360
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.77693,
+              "ms": 6101.7,
+              "peak_kib": 651360
+            }
+          }
+        },
+        {
+          "weights": {
+            "PP-OCRv6_det_small.onnx": 9929594,
+            "PP-OCRv6_rec_small.onnx": 21234383,
+            "ch_ppocr_mobile_v2.0_cls_mobile.onnx": 585532
+          },
+          "startup_ms": 5529,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.81197,
+              "ms": 6061.3,
+              "peak_kib": 651240
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.93482,
+              "ms": 4537.9,
+              "peak_kib": 651240
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.77693,
+              "ms": 5228.2,
+              "peak_kib": 651240
+            }
+          }
+        },
+        {
+          "weights": {
+            "PP-OCRv6_det_small.onnx": 9929594,
+            "PP-OCRv6_rec_small.onnx": 21234383,
+            "ch_ppocr_mobile_v2.0_cls_mobile.onnx": 585532
+          },
+          "startup_ms": 5169,
+          "pages": {
+            "1181_1744_1": {
+              "token_f1": 0.81197,
+              "ms": 6769.5,
+              "peak_kib": 651292
+            },
+            "17b9_1886_1": {
+              "token_f1": 0.93482,
+              "ms": 4796.6,
+              "peak_kib": 651292
+            },
+            "17zw_1696_1": {
+              "token_f1": 0.77693,
+              "ms": 5382.8,
+              "peak_kib": 651292
+            }
+          }
+        }
+      ]
+    }
+  },
+  "chromium_check": {
+    "charges": {
+      "token_f1": 1.0,
+      "rows": null,
+      "expected": 0
+    },
+    "meters": {
+      "token_f1": 0.99198,
+      "rows": 14,
+      "expected": 14
+    },
+    "paper": {
+      "token_f1": 0.91858,
+      "rows": 8,
+      "expected": 8
+    },
+    "reservoir": {
+      "token_f1": 1.0,
+      "rows": 9,
+      "expected": 9
+    },
+    "parking": {
+      "token_f1": 0.98047,
+      "rows": 8,
+      "expected": 8
+    },
+    "households": {
+      "token_f1": 0.99479,
+      "rows": 25,
+      "expected": 25
+    }
+  }
+}

@@ -1,7 +1,21 @@
+import { gzipSync } from "node:zlib"
 import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite"
+import { defineConfig, type Plugin } from "vite"
 import { viteStaticCopy } from "vite-plugin-static-copy"
 import { distribute } from "./scripts/distribute.ts"
+
+// Ship one compressed copy per worker asset, including on plain static hosts.
+function compressWorkerAssets(): Plugin {
+  return {
+    name: "doctiny-worker-assets",
+    generateBundle(_, bundle) {
+      for (const asset of Object.values(bundle)) {
+        if (asset.type === "asset" && /\.(wasm|onnx)\.gz$/.test(asset.fileName))
+          asset.source = gzipSync(asset.source, { level: 9 })
+      }
+    },
+  }
+}
 
 export default defineConfig({
   base: "./",
@@ -33,7 +47,18 @@ export default defineConfig({
       ],
     },
   },
-  worker: { format: "es" },
+  worker: {
+    format: "es",
+    plugins: () => [compressWorkerAssets()],
+    rolldownOptions: {
+      output: {
+        assetFileNames: ({ names }) =>
+          /\.(wasm|onnx)$/.test(names[0])
+            ? "assets/[name]-[hash][extname].gz"
+            : "assets/[name]-[hash][extname]",
+      },
+    },
+  },
   build: {
     target: "es2023",
     license: { fileName: "DEPENDENCIES.md" },

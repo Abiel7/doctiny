@@ -6,8 +6,8 @@ import orient from "../../../src/doctiny/weights/orient.onnx?url"
 import rec from "../../../src/doctiny/weights/rec.onnx?url"
 import rel from "../../../src/doctiny/weights/tsr_rel.onnx?url"
 import split from "../../../src/doctiny/weights/tsr_split.onnx?url"
+import { binary } from "./binary"
 
-env.wasm.wasmPaths = { wasm: new URL(wasm, import.meta.url).href }
 env.wasm.numThreads = 1
 env.wasm.proxy = false
 env.logLevel = "error"
@@ -15,12 +15,23 @@ env.logLevel = "error"
 const models = { det, rec, orient, order, split, rel }
 type Model = keyof typeof models
 const sessions = new Map<Model, Promise<InferenceSession>>()
+let runtime: Promise<void> | undefined
+
+async function create(model: Model) {
+  runtime ??= binary(wasm).then((bytes) => {
+    env.wasm.wasmBinary = bytes
+  })
+  const [data] = await Promise.all([binary(models[model]), runtime])
+  const session = await InferenceSession.create(data, { executionProviders: ["wasm"] })
+  env.wasm.wasmBinary = undefined
+  return session
+}
 
 // The document worker owns the sessions. Terminating it releases the whole WASM heap.
 export function load(model: Model) {
   const cached = sessions.get(model)
   if (cached) return cached
-  const session = InferenceSession.create(models[model], { executionProviders: ["wasm"] })
+  const session = create(model)
   sessions.set(model, session)
   return session
 }

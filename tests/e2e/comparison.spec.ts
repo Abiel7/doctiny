@@ -40,7 +40,7 @@ test("inspect the Oslo welfare tables, download the run and keep the page in the
   await page.getByRole("button", { name: "Run both" }).click()
   await expect(page.getByRole("dialog")).toContainText("55 MB")
   await page.getByRole("button", { name: "Cancel" }).click()
-  expect(requests.some((path) => /\.(onnx|wasm)(\?|$)/.test(path))).toBe(false)
+  expect(requests.some((path) => /\.(onnx|wasm)(\.gz)?(\?|$)/.test(path))).toBe(false)
   await page.getByRole("link", { name: "Open in reader" }).click()
   await expect(page.locator(".code-view")).toContainText("Velferdsetaten")
   await page.getByRole("button", { name: "Preview Markdown" }).click()

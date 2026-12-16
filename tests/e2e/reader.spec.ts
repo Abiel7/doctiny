@@ -1,6 +1,31 @@
-import { readFile } from "node:fs/promises"
+import { readdir, readFile } from "node:fs/promises"
+import { basename, extname } from "node:path"
+import { gunzipSync } from "node:zlib"
 import { strFromU8, unzipSync } from "fflate"
 import { expect, sample, test } from "./site"
+
+test("the production workers ship one lossless copy of each binary", async () => {
+  const dir = "dist/assets"
+  const assets = (await readdir(dir)).filter((name) => /\.(wasm|onnx)(\.gz)?$/.test(name))
+  expect(assets).toHaveLength(8)
+  async function packedSize(path: string) {
+    const ext = extname(path)
+    const stem = basename(path, ext)
+    const matches = assets.filter((f) => f.startsWith(`${stem}-`) && f.endsWith(`${ext}.gz`))
+    expect(matches, path).toHaveLength(1)
+    const compressed = await readFile(`${dir}/${matches[0]}`)
+    const source = await readFile(new URL(import.meta.resolve(path)))
+    expect(gunzipSync(compressed).equals(source), path).toBe(true)
+    return compressed.length
+  }
+
+  let reader = await packedSize("onnxruntime-web/ort-wasm-simd-threaded.wasm")
+  for (const model of ["det", "orient", "rec", "order", "tsr_rel", "tsr_split"])
+    reader += await packedSize(`../../src/doctiny/weights/${model}.onnx`)
+  expect(reader).toBeLessThan(4_800_000)
+  const comparison = await packedSize("@llamaindex/liteparse-wasm/liteparse_wasm_bg.wasm")
+  expect(comparison).toBeLessThan(8_600_000)
+})
 
 test("PDF layout, precise selections, figure ZIP and all three pages", async ({ page }) => {
   await page.goto("./#/app")
@@ -64,7 +89,10 @@ test("a local invoice runs all six models with no document uploads", async ({ pa
   await expect(page.locator(".code-view")).toContainText("$1,510.00")
   await expect(page.locator(".result-foot")).toContainText("OCR")
   await expect(page.locator(".paper [data-kind=table]")).toHaveCount(1)
-  expect(requests.filter((r) => r.endsWith(".onnx"))).toHaveLength(6)
+  expect(requests.filter((r) => r.endsWith(".onnx.gz"))).toHaveLength(6)
+  expect(requests.filter((r) => r.endsWith(".wasm.gz"))).toEqual([
+    expect.stringMatching(/\/ort-wasm-[^/]+\.wasm\.gz$/),
+  ])
   expect(requests.join(" ")).not.toContain("client-private")
   expect(page.url()).not.toContain("private")
   await page.getByRole("button", { name: "Export" }).click()
