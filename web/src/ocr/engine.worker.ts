@@ -3,6 +3,7 @@ import type { PageInput, RenderedPage, Stage, WorkerReply } from "./document"
 import { height, width } from "./geometry"
 import { blocksFromGroups, insertFigures, layout } from "./layout"
 import { pixels, surface, upright } from "./raster"
+import { separateRateColumns } from "./rate-columns"
 import { recognize } from "./recognize"
 import { refineGroups, reliableGaps } from "./refine"
 import { load } from "./runtime"
@@ -47,14 +48,15 @@ async function parse({
   for (const [i, group] of groups.entries()) {
     if (group.kind !== "table") continue
     progress("tables")
-    const table = await reconstruct(canvas, gray, group.lines)
-    if (table)
-      blocks[i] = {
-        ...blocks[i],
-        kind: "table",
-        table,
-        text: [table.preface, ...table.cells.map((cell) => cell.text)].filter(Boolean).join(" "),
-      }
+    const grid = await reconstruct(canvas, gray, group.lines)
+    if (!grid) continue
+    const table = separateRateColumns(grid)
+    blocks[i] = {
+      ...blocks[i],
+      kind: "table",
+      table,
+      text: [table.preface, ...table.cells.map((cell) => cell.text)].filter(Boolean).join(" "),
+    }
   }
   if (!rotation) {
     insertFigures(

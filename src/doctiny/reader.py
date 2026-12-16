@@ -10,6 +10,8 @@ from typing import Literal
 
 import indra_ocr
 
+from .tables import separate_rate_columns
+
 WEIGHTS = Path(__file__).with_name("weights")
 type OutputFormat = Literal["markdown", "text", "json"]
 
@@ -94,6 +96,8 @@ class DocTiny:
             ):
                 if page.source == "error":
                     raise DocumentError(f"Page {index + 1} failed. {page.note}")
+                if page.markdown:
+                    page.markdown = separate_rate_columns(page.markdown)
                 pages.append(page)
         except indra_ocr.InputError as error:
             raise DocumentError(str(error)) from error

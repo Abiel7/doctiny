@@ -1,5 +1,6 @@
 import init, { LiteParse, OcriaNano } from "@llamaindex/liteparse-wasm"
 import wasm from "@llamaindex/liteparse-wasm/liteparse_wasm_bg.wasm?url"
+import { binary } from "../ocr/binary"
 
 export type NanoMessage =
   | { type: "ready" }
@@ -12,7 +13,7 @@ function send(response: NanoMessage) {
 }
 
 async function prepare() {
-  await init({ module_or_path: new URL(wasm, import.meta.url) })
+  await init({ module_or_path: await binary(wasm) })
   // LiteParse 2.24.0 pins SHA-256 and size for every file of this revision.
   // This phase knows the model location but has no access to the input file.
   const weights = await OcriaNano.fromUrl({

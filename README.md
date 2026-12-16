@@ -1,6 +1,6 @@
 # DocTiny
 
-Turn a PDF, scan, or photo into Markdown, JSON, or plain text. DocTiny runs [Datalab Indra Tiny](https://www.datalab.to/indra-tiny) on your device, in a browser worker or a Python process. No API key or upload service required.
+Turn a PDF, scan, or photo into Markdown, JSON, or plain text. DocTiny runs [Datalab Indra Tiny](https://www.datalab.to/indra-tiny) on your CPU, in a browser worker or a Python process. No GPU, API key or upload service required.
 
 **[Use this template](https://github.com/Abiel7/doctiny/generate)** · [Browser setup](#run-the-web-app) · [Compare readers](#compare-readers) · [Python and CLI](#python-and-cli) · [License](LICENSE)
 
@@ -24,7 +24,7 @@ Open the local address printed by Vite. Press the orange scanner button to read 
 - Copy one page or export the entire document. Markdown with figures comes in a ZIP alongside its image files.
 - Open `/#/app` for the workspace. Run `pnpm build` and `pnpm preview` to check the production build.
 
-The React frontend uses TanStack Router and Query. PDF.js reads selectable text, and ONNX Runtime Web runs recognition and layout in a worker. The six Indra Tiny models total **975,039 bytes**. The runtime, fonts and PDF reader are separate assets. The app serves everything the reader needs locally.
+PDF.js reads selectable text, and ONNX Runtime Web runs recognition and layout in a worker. The six Indra Tiny models total **975,039 bytes**. The production build compresses the models and their CPU runtime to **4.65 MB combined**. The app serves these files locally. JavaScript, fonts, PDF.js and the optional comparison engine are separate assets.
 
 ![The Oslo parking page beside the table extracted in DocTiny](assets/workspace.png)
 
@@ -35,6 +35,8 @@ Select **Oslo & Bærum** in the workspace to open a [six-page municipal packet](
 The [research papers](web/public/samples/research-papers.pdf) add two-column reading order, equations and small type. The [financial schedules and field report](web/public/samples/expense-and-water.pdf) test spanning cells, a tilted scan and footnotes. See the [page-by-page sources](docs/sources.md).
 
 ## Compare readers
+
+The [CPU benchmark](docs/cpu-ocr.md) compares DocTiny, OCRia-nano, PP-OCRv6 Small and SumoOCR Tiny on identical scans. It measures text accuracy, table cells, time per page, memory and model size.
 
 Open **Compare** or go to `/#/compare`. Choose **All pages** to see where Datalab Indra Tiny and LlamaIndex OCRia-nano-1.5 disagree. Select a page to inspect each check or read the two Markdown outputs alongside the original.
 
