@@ -2,9 +2,21 @@
 
 Turn a PDF, scan, or photo into Markdown, JSON, or plain text. DocTiny runs [Datalab Indra Tiny](https://www.datalab.to/indra-tiny) on your CPU, in a browser worker or a Python process. No GPU, API key or upload service required.
 
-**[Use this template](https://github.com/Abiel7/doctiny/generate)** · [Browser setup](#run-the-web-app) · [Compare readers](#compare-readers) · [Python and CLI](#python-and-cli) · [License](LICENSE)
+**[Use this template](https://github.com/Abiel7/doctiny/generate)** · [Browser setup](#run-the-web-app) · [Engineering drawings](#engineering-drawings) · [Compare readers](#compare-readers) · [Python and CLI](#python-and-cli) · [License](LICENSE)
 
 ![DocTiny with the Alpine Lake Survey entering a desktop scanner and Markdown coming out](assets/landing.png)
+
+## Engineering drawings
+
+[DocTiny Drawings](engineering/README.md) opens a PDF beside its extracted text and searchable engineering tags. Click a tag to locate it on the drawing, compare two revisions or export CSV, text and JSON. This [MIT-licensed reader](engineering/LICENSE) runs a local CPU server without a sign-in. It uses the existing Apache-licensed DocTiny models.
+
+From the repository root, start the reader with [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv run --project engineering --locked doctiny-drawings serve
+```
+
+Open [127.0.0.1:8674](http://127.0.0.1:8674/) and drop in the [fictional P&ID](engineering/example/before.pdf). Files persist on the computer running the server.
 
 ## Run the web app
 

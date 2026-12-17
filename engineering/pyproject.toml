@@ -1,0 +1,43 @@
+[project]
+name = "doctiny-drawings"
+version = "0.1.0"
+description = "Local CPU reader for engineering drawings and PDF revisions"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "doctiny",
+  "fastapi>=0.128,<1",
+  "python-multipart>=0.0.20",
+  "uvicorn>=0.36,<1",
+  "pypdfium2==5.15.2",
+  "pillow==13.0.0",
+  "indra-ocr==1.3.1",
+  "onnxruntime==1.32.0",
+  "numpy>=2,<3",
+  "openpyxl>=3.1.5,<4",
+]
+
+[project.scripts]
+doctiny-drawings = "revregister.cli:main"
+
+[tool.uv.sources]
+doctiny = { path = ".." }
+
+[dependency-groups]
+dev = ["pytest>=9.2", "ruff>=0.17", "reportlab==5.1.3","httpx>=0.28", "hypothesis>=6.130"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "revregister"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length=105

@@ -1,0 +1,17 @@
+# Local input, account and extraction files
+*.key
+*.pem
+*.part
+*.sqlite*
+*.db
+*.zip
+*.whl
+*.pdf
+!example/before.pdf
+!example/after.pdf
+/files/
+/records/
+/local-data/
+/training/
+/build/
+.hypothesis/
