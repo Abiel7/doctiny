@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DocTiny Drawings</title>
+    <link rel="stylesheet" href="/work.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M1 26V1h17l3 3H4v25zm5 4V6h17l3 3H9v24zm5 3V11h16l6 6v16z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/reader.css" />
+    <script src="/work.js" defer></script>
+    <script src="/reader.js" defer></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <symbol id="logo" viewBox="0 0 34 34">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M1 26V1h17l3 3H4v25zm5 4V6h17l3 3H9v24zm5 3V11h16l6 6v16z"
+        />
+      </symbol>
+      <symbol id="upload" viewBox="0 0 24 24">
+        <path d="M12 17V4m-5 5 5-5 5 5M4 15v5h16v-5" />
+      </symbol>
+      <symbol id="compare" viewBox="0 0 24 24">
+        <path d="M8 4H3v16h5m8 0h5V4h-5m-4-2v20" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M15 5V3H3v12h2" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M4 12h16M12 4v16" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+      </symbol>
+      <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m4 12 5 5 11-11" />
+      </symbol>
+      <symbol id="quit" viewBox="0 0 24 24">
+        <path d="M12 4H4v16h8m-1-8h10m-4-4 4 4-4 4" />
+      </symbol>
+      <symbol id="file" viewBox="0 0 24 24">
+        <path d="M5 3h9l5 5v13H5zM14 3v6h5m-11 4h8m-8 4h6" />
+      </symbol>
+      <symbol id="zoom" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="6.5" />
+        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+      </symbol>
+      <symbol id="refresh" viewBox="0 0 24 24">
+        <path d="M20 5v6h-6m6 0a8 8 0 1 0-1 6" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12m0-12L6 18" />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </symbol>
+    </svg>
+    <section id="starting" class="empty" role="status">
+      <div><h1>Opening DocTiny…</h1></div>
+    </section>
+    <template id="accounts">
+      <section id="login">
+        <form id="access" class="stack">
+          <div class="brand">
+            <svg><use href="#logo" /></svg>DocTiny <span>Drawings</span>
+          </div>
+          <div>
+            <h1>Open your workspace</h1>
+            <p>Use your personal key to open drawings or compare revisions.</p>
+          </div>
+          <label
+            >Workspace key<input
+              type="password"
+              name="key"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="Paste your key"
+          /></label>
+          <label class="filefield"
+            >Or choose your key file<input type="file" name="keyfile"
+          /></label>
+          <button class="solid">Open workspace</button>
+          <small
+            >Your key stays in this tab until you sign out or reload.</small
+          >
+        </form>
+      </section>
+    </template>
+    <div id="app" hidden>
+      <header>
+        <button
+          id="menu"
+          class="plain"
+          aria-label="Toggle files"
+          data-act="menu"
+        >
+          <svg><use href="#menu" /></svg>
+        </button>
+        <div class="brand">
+          <svg><use href="#logo" /></svg>DocTiny <span>Drawings</span>
+        </div>
+        <span id="scope" hidden></span>
+        <div class="spacer"></div>
+        <div id="user" hidden></div>
+        <button
+          title="Sign out"
+          aria-label="Sign out"
+          data-act="logout"
+          hidden
+          class="plain"
+        >
+          <svg><use href="#quit" /></svg>
+        </button>
+      </header>
+      <aside id="rail"></aside>
+      <main>
+        <section id="heading"></section>
+        <div id="page"></div>
+      </main>
+    </div>
+    <input hidden type="file" id="pdf-upload" accept="application/pdf,.pdf" />
+    <dialog id="dialog"></dialog>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

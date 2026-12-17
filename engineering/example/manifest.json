@@ -1,0 +1,23 @@
+{
+  "name": "Harbor utilities",
+  "before_revision": "A",
+  "after_revision": "B",
+  "revision_cell": [
+    0.815,
+    0.845,
+    0.88,
+    0.89
+  ],
+  "pairs": [
+    {
+      "sheet": "CW-001",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "sheet": "CW-002",
+      "before": 2,
+      "after": 2
+    }
+  ]
+}
